@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>常熟周四下午团建方案对比 · 2026年12月10日</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #182230;
+    --muted: #5c6b7f;
+    --border: #e3e8ef;
+    --primary: #0f6cbd;
+    --primary-soft: #eaf3fc;
+    --accent: #0e7a5c;
+    --accent-soft: #e6f6f0;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b42318;
+    --danger-soft: #fee4e2;
+    --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0b4f8c 0%, #11698e 55%, #19857b 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: 0 10px 28px rgba(15, 108, 189, 0.18);
+    margin-bottom: 20px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: 0.2px; }
+  .hero .sub { opacity: 0.92; font-size: 14px; margin: 0 0 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Grid top panels */
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 860px) { .top-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .panel h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Budget calculator */
+  .calc-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .calc-row { grid-template-columns: 1fr; } }
+  .calc-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .calc-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .calc-box input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .kpi {
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--primary-soft);
+  }
+  .kpi.green { background: var(--accent-soft); }
+  .kpi .k-label { font-size: 12px; color: var(--muted); }
+  .kpi .k-val { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .kpi.green .k-val { color: var(--accent); }
+  .note-small { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+  /* Map */
+  .map-box { position: relative; }
+  .map-box svg { width: 100%; height: 245px; display: block; border-radius: 10px; background: #f3f7fb; border: 1px solid var(--border); }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  /* Filters */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0 14px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--primary); color: var(--primary); }
+  .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+  /* Summary Table */
+  .table-wrap { overflow-x: auto; margin-bottom: 22px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    font-size: 13px;
+  }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #f8fafc; font-weight: 600; color: #344054; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.clickable { cursor: pointer; transition: background 0.12s; }
+  tr.clickable:hover { background: #f4f9ff; }
+  tr.selected-row { background: #eaf3fc; }
+
+  /* Plan Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card.active-card { border-color: var(--primary); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-title { margin: 0; font-size: 17px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .b-blue { background: var(--primary-soft); color: var(--primary); }
+  .b-green { background: var(--accent-soft); color: var(--accent); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-red { background: var(--danger-soft); color: var(--danger); }
+
+  .pick-btn {
+    border: 1px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pick-btn.picked { background: var(--primary); color: #fff; }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+  }
+  .meta-grid b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
+
+  .timeline { margin: 0; padding-left: 16px; font-size: 13px; }
+  .timeline li { margin-bottom: 5px; }
+  .timeline .t { font-weight: 700; color: var(--primary); margin-right: 6px; }
+
+  .poi-box {
+    background: #fafcff;
+    border: 1px solid #e2ecf7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .poi-box div { margin-bottom: 4px; }
+  .poi-box div:last-child { margin-bottom: 0; }
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  @media (max-width: 520px) { .pros-cons { grid-template-columns: 1fr; } }
+  .pros { background: #f2fbf7; border-radius: 8px; padding: 8px 10px; }
+  .cons { background: #fff8eb; border-radius: 8px; padding: 8px 10px; }
+  .pros strong { color: var(--accent); }
+  .cons strong { color: var(--warn); }
+
+  .budget-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+  }
+  .fit-ok { color: var(--accent); font-weight: 700; }
+  .fit-over { color: var(--danger); font-weight: 700; }
+
+  .sources { font-size: 11.5px; color: var(--muted); }
+  .sources a { color: var(--primary); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input { margin-top: 4px; transform: scale(1.15); cursor: pointer; }
+  .checklist label.done { text-decoration: line-through; color: var(--muted); }
+
+  .footer-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>常熟周四下午团建方案对比（6 套精选）</h1>
+    <p class="sub">2026年12月10日（周四） · 起点：常熟龙腾希尔顿酒店（富春江西路88号） → 晚餐：王四酒家·兴福街店（虞山北路兴福街358号）</p>
+    <div class="pills">
+      <span class="pill">⏰ 下午窗口：13:45 – 17:30/18:00（约 4 小时）</span>
+      <span class="pill">☁️ 天气预报：阴转多云 4℃–9℃ · 日落 16:55</span>
+      <span class="pill">🚫 排除项：不爬虞山（周五上午已安排）</span>
+      <span class="pill">📅 信息核查日期：2026-12-07</span>
+    </div>
+  </section>
+
+  <section class="top-grid">
+    <!-- Budget Calculator -->
+    <div class="panel">
+      <h2>
+        <span>💰 实时预算测算器</span>
+        <span style="font-size:12px;font-weight:400;color:var(--muted)">按实到人数核算 · 人均 ¥400</span>
+      </h2>
+      <div class="calc-row">
+        <div class="calc-box">
+          <label>人均总预算（元/人）</label>
+          <input id="budgetPer" type="number" value="400" step="10" min="0" />
+        </div>
+        <div class="calc-box">
+          <label>实到人数（人）</label>
+          <input id="headcount" type="number" value="12" step="1" min="1" max="30" />
+        </div>
+        <div class="calc-box">
+          <label>晚餐预估（元/人）</label>
+          <input id="dinnerPer" type="number" value="150" step="10" min="0" />
+        </div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="k-label">团队总预算池</div>
+          <div class="k-val" id="kpiTotalPool">¥4,800</div>
+        </div>
+        <div class="kpi green">
+          <div class="k-label">下午可用人均</div>
+          <div class="k-val" id="kpiAfternoonPer">¥250</div>
+        </div>
+        <div class="kpi green">
+          <div class="k-label">下午可用总额</div>
+          <div class="k-val" id="kpiAfternoonTotal">¥3,000</div>
+        </div>
+      </div>
+      <div class="note-small">说明：按实到人数核算（不含未去人员），默认 12人 × ¥400 = ¥4,800、王四酒家晚餐 ≤¥150/人 → 下午可用 ¥250/人；修改上方数字会自动重算各方案预算余量。</div>
+    </div>
+
+    <!-- Schematic Map -->
+    <div class="panel map-box">
+      <h2>
+        <span>🗺️ 常熟片区路线示意</span>
+        <span id="mapActiveLabel" style="font-size:12px;font-weight:600;color:var(--primary)">点击任意方案高亮动线</span>
+      </h2>
+      <svg viewBox="0 0 540 245" aria-label="常熟团建点位方位示意图">
+        <!-- Lakes & Mountains soft shapes -->
+        <ellipse cx="105" cy="145" rx="52" ry="34" fill="#d8eefc" stroke="#9ecae8" stroke-width="1.2" />
+        <text x="105" y="149" text-anchor="middle" font-size="11" fill="#2b6cb0" font-weight="600">尚湖</text>
+
+        <path d="M95,72 Q150,42 205,74 Q160,92 95,72 Z" fill="#dcf2e4" stroke="#95cfa9" stroke-width="1.2" />
+        <text x="150" y="72" text-anchor="middle" font-size="10.5" fill="#276749" font-weight="600">虞山（周五安排）</text>
+
+        <ellipse cx="365" cy="135" rx="34" ry="20" fill="#d8eefc" stroke="#9ecae8" stroke-width="1.2" />
+        <text x="365" y="139" text-anchor="middle" font-size="10.5" fill="#2b6cb0" font-weight="600">琴湖</text>
+
+        <ellipse cx="475" cy="205" rx="44" ry="22" fill="#e6f4ea" stroke="#95cfa9" stroke-width="1.2" stroke-dasharray="3 2" />
+        <text x="475" y="209" text-anchor="middle" font-size="10" fill="#276749">沙家浜（东南15-20km）</text>
+
+        <!-- Dynamic route polyline -->
+        <polyline id="routeLine" points="" fill="none" stroke="#0f6cbd" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Fixed Start & End -->
+        <g id="pt-hilton">
+          <circle cx="385" cy="122" r="7" fill="#0f6cbd" stroke="#fff" stroke-width="2" />
+          <text x="396" y="118" font-size="11" font-weight="700" fill="#0f6cbd">起点：龙腾希尔顿</text>
+        </g>
+        <g id="pt-wangsi">
+          <circle cx="215" cy="58" r="7" fill="#d97706" stroke="#fff" stroke-width="2" />
+          <text x="226" y="54" font-size="11" font-weight="700" fill="#b45309">终点：王四酒家(兴福街)</text>
+        </g>
+
+        <!-- Activity POIs -->
+        <g class="poi-node" data-id="A">
+          <circle cx="118" cy="126" r="6" fill="#0e7a5c" stroke="#fff" stroke-width="1.8" />
+          <text x="58" y="114" font-size="10.5" fill="#182230">A 尚湖水上森林</text>
+          <circle cx="195" cy="68" r="4.5" fill="#0e7a5c" stroke="#fff" stroke-width="1.5" />
+          <text x="166" y="96" font-size="9.5" fill="#475467">联珠茶苑</text>
+        </g>
+        <g class="poi-node" data-id="B">
+          <circle cx="235" cy="118" r="6" fill="#0e7a5c" stroke="#fff" stroke-width="1.8" />
+          <text x="206" y="135" font-size="10.5" fill="#182230">B 曾赵园(老城)</text>
+        </g>
+        <g class="poi-node" data-id="C">
+          <circle cx="348" cy="152" r="6" fill="#0e7a5c" stroke="#fff" stroke-width="1.8" />
+          <text x="278" y="169" font-size="10.5" fill="#182230">C 琴湖溪里/印象城卡丁车</text>
+        </g>
+        <g class="poi-node" data-id="D">
+          <circle cx="282" cy="86" r="6" fill="#0e7a5c" stroke="#fff" stroke-width="1.8" />
+          <text x="292" y="88" font-size="10.5" fill="#182230">D 市区轰趴/万达剧本杀</text>
+        </g>
+        <g class="poi-node" data-id="E">
+          <circle cx="295" cy="116" r="6" fill="#0e7a5c" stroke="#fff" stroke-width="1.8" />
+          <text x="304" y="112" font-size="10.5" fill="#182230">E 天羽羽毛球+御足堂</text>
+        </g>
+        <g class="poi-node" data-id="F">
+          <circle cx="468" cy="192" r="6" fill="#b45309" stroke="#fff" stroke-width="1.8" />
+          <text x="415" y="183" font-size="10.5" fill="#92400e">F 沙家浜湿地</text>
+        </g>
+      </svg>
+      <div class="map-legend">
+        <span><i class="dot" style="background:#0f6cbd"></i>起点（希尔顿）</span>
+        <span><i class="dot" style="background:#d97706"></i>终点（王四酒家兴福街）</span>
+        <span><i class="dot" style="background:#0e7a5c"></i>顺路/近距方案</span>
+        <span><i class="dot" style="background:#b45309"></i>较远备选</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <div class="toolbar">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-filter="all">全部 6 套方案</button>
+      <button class="tab" data-filter="indoor">纯室内不怕冷</button>
+      <button class="tab" data-filter="outdoor">含自然/园林</button>
+      <button class="tab" data-filter="relax">轻松休闲/社交</button>
+      <button class="tab" data-filter="active">竞技/运动解压</button>
+    </div>
+    <div style="font-size:13px;color:var(--muted)">
+      已收藏候选：<strong id="pickedSummary" style="color:var(--primary)">暂无（点击卡片右上角收藏）</strong>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>方案</th>
+          <th>风格标签</th>
+          <th>室内/户外</th>
+          <th>路程总耗时</th>
+          <th>下午预估/人</th>
+          <th>体力消耗（周五留力）</th>
+          <th>最适合什么团队状态</th>
+        </tr>
+      </thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Plan Cards -->
+  <section class="cards" id="cardsGrid"></section>
+
+  <!-- Checklist -->
+  <section class="panel">
+    <h2>✅ 出发前确认清单（未经你同意不会订票或代发消息）</h2>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">确认王四酒家（兴福街店）包厢最终入座时间（17:30 或 18:00）、人数及是否有最低消费。</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">确认最终实到人数（暂按 12 人），以及团队大巴周四下午是否待命（若无则分 3–4 辆网约车）。</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">在团队群里用上面 2–3 个候选方案投票定方向（建议：方案 A 赏景 vs 方案 D 轰趴/剧本杀 vs 方案 E 球馆+足浴）。</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">若选 <strong>方案 A（尚湖）</strong>：提前 1 天查“常熟尚湖”官方小程序确认 12 月淡季票价与水上森林竹筏当日是否正常开放（16:10 截止）。</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">若选 <strong>室内方案（C/D/E）</strong>：提前 1–2 天电话锁定周四下午 12 人包场 / 2 个剧本杀房间 / 3 片羽毛球场 / 12 位足浴技师，并核实团购价。</label></li>
+    </ul>
+  </section>
+
+  <div class="footer-note">
+    核查原则：本页所有地点均基于 2026-12-07 公开信息检索核实；标注“参考/预估”的价格均为历史或平台参考，正式消费与预约条件以出行前向官方或商家二次确认为准。常熟本地无天然温泉（最近在苏州新区/无锡 42km+），故未强行推荐温泉。
+  </div>
+</div>
+
+<script>
+const PLANS = [
+  {
+    id: 'A',
+    name: '方案 A｜尚湖红杉竹筏 + 虞山脚茶苑暖身',
+    tag: '自然赏景 · 经典最稳',
+    categories: ['outdoor', 'relax'],
+    indoorType: '半户外 + 室内茶苑',
+    driveTime: '约 30–35 分钟',
+    costLow: 170,
+    costHigh: 190,
+    fatigue: '低（坐观光车+竹筏）',
+    bestFor: '想看常熟代表风景、拍照出片、又不愿太累',
+    routePoints: '385,122 118,126 195,68 215,58',
+    badges: [
+      { text: '主推·最顺路', cls: 'b-blue' },
+      { text: '12月红杉尾声', cls: 'b-green' },
+      { text: '需防风保暖', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿大堂出发，打车至尚湖风景区 1 号门（约 15–20 分钟）' },
+      { t: '14:10', d: '入园乘景区观光车直奔水上森林，坐竹筏穿红杉林（约 40 分钟）+ 栈道拍照' },
+      { t: '15:55', d: '离园前往兴福片区茶苑（车程约 10 分钟），避开 16:30 闭园高峰' },
+      { t: '16:10', d: '联珠茶苑 / 悦山雅居包间喝热茶、吃茶点、聊天/掼蛋暖身' },
+      { t: '17:30', d: '同在兴福街片区，5 分钟直达王四酒家吃晚饭' }
+    ],
+    pois: [
+      '<strong>尚湖风景区</strong>：环湖南路西端（1号停车场）；12月开放 08:00–16:30（16:00 停入园，水上森林 16:10 截止）。',
+      '<strong>联珠茶苑</strong>：虞山林场兴福管理区姜家湾21号，☎ 0512-52850758（设包间/大厅，参考人均 ~¥46）。',
+      '<strong>备选茶苑 · 悦山雅居</strong>：中山中路尚福苑茶室隔壁，09:00–21:00，☎ 16606230777。'
+    ],
+    pros: '动线极顺（全在城西/虞山兴福一线）；竹筏坐着看景不费腿；喝完热茶无缝衔接王四酒家。',
+    cons: '4℃–9℃ 湖面有风偏冷，需穿厚外套；竹筏若排队或停运需临时改步行/提前去茶苑。',
+    costDetail: '门票 ¥60(淡季参考) + 竹筏 ¥25–30 + 观光车 ¥20 + 茶苑 ¥45–60 + 打车 ¥20',
+    sources: [
+      { label: '苏州本地宝·尚湖', url: 'https://m.suzhou.bendibao.com/jingdian/shanghufengjingqu/' },
+      { label: 'Trip Moments·水上森林', url: 'https://tw.trip.com/moments/theme/poi-shanghu-water-forest-10535927-guides-993135/' },
+      { label: '联珠茶苑信息', url: 'https://aiqicha.baidu.com/details/ugknowledge?id=db61e9abfbd9e425f4e79eed4f269bab' }
+    ]
+  },
+  {
+    id: 'B',
+    name: '方案 B｜曾赵园古典园林 + 暖和室内茶歇/掼蛋',
+    tag: '文艺慢游 · 零赶路',
+    categories: ['outdoor', 'relax'],
+    indoorType: '轻户外 1h + 室内 2h',
+    driveTime: '约 20–25 分钟',
+    costLow: 75,
+    costHigh: 115,
+    fatigue: '极低',
+    bestFor: '怕冷、想多聊天、不想被景区闭园时间追着跑',
+    routePoints: '385,122 235,118 215,58',
+    badges: [
+      { text: '园林免费', cls: 'b-green' },
+      { text: '最省体力', cls: 'b-blue' },
+      { text: '预算结余最多', cls: 'b-green' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，10 分钟到古城西南隅「曾赵园」' },
+      { t: '14:00', d: '悠闲逛江南双园（曾园+赵园），亭台水面拍团队合照，约 1–1.2 小时' },
+      { t: '15:20', d: '转场至室内茶室包间（联珠茶苑）或回希尔顿 12 层琴湖大堂吧喝下午茶/掼蛋' },
+      { t: '17:20', d: '出发前往王四酒家（兴福街店），17:30–17:45 轻松入座' }
+    ],
+    pois: [
+      '<strong>曾园赵园（曾赵园）</strong>：常熟市环城西路九万圩26号，<strong>门票免费</strong>，开放 08:00–16:30。',
+      '<strong>常熟龙腾希尔顿 12F 大堂吧</strong>：富春江西路88号，每日 09:00–22:00，俯瞰琴湖（12人茶歇报价待向酒店核实）。'
+    ],
+    pros: '几乎不花车程时间；园林小巧精致零门票；室内时间长，社交互动充分，预算结余多。',
+    cons: '活动刺激度偏低，偏“慢逛+聊天”风格，年轻爱热闹的同学可能觉得略平淡。',
+    costDetail: '园林 ¥0 + 室内茶歇/包间 ¥60–100(待核实) + 打车 ¥15',
+    sources: [
+      { label: '携程·曾赵园', url: 'https://gs.ctrip.com/html5/you/sight/changshu101/62603.html' },
+      { label: '希尔顿官网', url: 'https://www.hilton.com.cn/zh-cn/hotels/wuxcshi-hilton-changshu' }
+    ]
+  },
+  {
+    id: 'C',
+    name: '方案 C｜室内卡丁车排位赛 + 琴湖溪里/商圈咖啡',
+    tag: '速度竞技 · 纯室内',
+    categories: ['indoor', 'active'],
+    indoorType: '100% 室内',
+    driveTime: '约 15–25 分钟',
+    costLow: 150,
+    costHigh: 225,
+    fatigue: '中低（上肢为主，不累腿）',
+    bestFor: '工程师团队爱刷榜 PK、完全不受冷风/下雨影响',
+    routePoints: '385,122 348,152 215,58',
+    badges: [
+      { text: '纯室内恒温', cls: 'b-blue' },
+      { text: '圈速PK氛围好', cls: 'b-green' },
+      { text: '需提前约场', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发前往印象城「酷漂e族」或酒店旁「琴湖溪里花园城 2F 极客卡丁」' },
+      { t: '14:05', d: '12 人分 2 组进行 2–3 轮电动卡丁车计时赛（每轮约 8 分钟），角逐团队最快圈速' },
+      { t: '15:45', d: '赛后在琴湖溪里 / 印象城找咖啡厅或茶饮店复盘聊天、自由逛逛' },
+      { t: '17:15', d: '集合打车前往王四酒家（兴福街店，约 15 分钟），17:30 开吃' }
+    ],
+    pois: [
+      '<strong>酷漂e族卡丁车（印象城店）</strong>：印象城购物中心内，室内电动卡丁车，工作日 13:00–22:00（需提前确认当日是否包场/维护）。',
+      '<strong>极客卡丁赛车运动馆</strong>：琴湖路58号琴湖溪里花园城 2F（距希尔顿极近），90 米室内赛道，适合全员轻松体验。'
+    ],
+    pros: '100% 室内不怕 4℃ 低温；极客卡丁就在希尔顿旁；刷圈速天然有团建竞技感，不伤腿不影响周五爬山。',
+    cons: '极客卡丁赛道偏短偏入门；酷漂印象城店需电话核实 12 人多轮套票/团购价（非公开固定价）。',
+    costDetail: '卡丁车 2–3 轮预估 ¥100–160(待核实门店套票) + 咖啡甜品 ¥35–50 + 打车 ¥15',
+    sources: [
+      { label: '新浪·酷漂e族印象城店', url: 'https://auto.sina.cn/2026-07-28/detail-inikivui0431363.d.html?vt=4' },
+      { label: '常熟卡丁车场地汇总', url: 'https://aiqicha.baidu.com/details/ugknowledge?id=096b40ffc414b0035934c11b9337e44d' }
+    ]
+  },
+  {
+    id: 'D',
+    name: '方案 D｜12人轰趴馆包场 或 双桌沉浸剧本杀',
+    tag: '强社交 · 全程室内',
+    categories: ['indoor', 'relax'],
+    indoorType: '100% 室内私密空间',
+    driveTime: '约 20–25 分钟',
+    costLow: 125,
+    costHigh: 195,
+    fatigue: '极低',
+    bestFor: '大家想在一个私密空间里彻底放松、雨天/降温最佳 Plan B',
+    routePoints: '385,122 282,86 215,58',
+    badges: [
+      { text: '雨天首选', cls: 'b-blue' },
+      { text: '12人刚好包场', cls: 'b-green' },
+      { text: '需提前锁房', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，10–15 分钟到达市区轰趴馆或万达/泰安街剧本杀店' },
+      { t: '14:00', d: '轰趴版：12 人独享场地（掼蛋/麻将/台球/主机/KTV 分区自由玩）；或剧本杀版：分 2 桌 6 人欢乐机制本（约 3–3.5h）' },
+      { t: '17:15', d: '结束整队，打车 10–15 分钟直奔王四酒家（兴福街店）' },
+      { t: '17:30', d: '边吃饭边复盘刚玩完的局，晚餐气氛直接拉满' }
+    ],
+    pois: [
+      '<strong>梦歌轰趴馆</strong>：常熟市支川路103号（高德 4.1）；<strong>雅歌娱乐商务轰趴馆</strong>：环城南路3号（高德 4.0）。',
+      '<strong>稀里糊图剧本杀</strong>：万达广场金福街2F 11幢220-221，☎ 18706237002。',
+      '<strong>T·I推理空间·剧本杀</strong>：常熟市泰安街142号（市区近）。'
+    ],
+    pros: '12 人正好包一个轰趴场或开 2 个 6 人本；私密不受打扰；3.5 小时完美填满 14:00–17:30；零体力消耗。',
+    cons: '高德轰趴馆偏向年轻/娱乐风格，环境质感参差，建议提前看近期实拍评价并电话确认周四下午场报价与设备状况。',
+    costDetail: '轰趴下午场/剧本杀预估 ¥80–150(待核实) + 零食饮料 ¥30 + 打车 ¥15',
+    sources: [
+      { label: '高德·常熟轰趴馆榜', url: 'https://ranks.amap.com/ranking/%E8%BD%B0%E8%B6%B4%E9%A6%86/%E5%B8%B8%E7%86%9F%E5%B8%82/%E5%AD%A6%E7%94%9F' },
+      { label: '高德·稀里糊图剧本杀', url: 'https://www.amap.com/place/B0HGVAONL6' },
+      { label: '高德·T·I推理空间', url: 'https://www.amap.com/place/B0LAP5KDV8' }
+    ]
+  },
+  {
+    id: 'E',
+    name: '方案 E｜室内羽毛球轻流汗 + 高评分足浴肩颈 SPA',
+    tag: '解压回血 · 预算花得爽',
+    categories: ['indoor', 'active'],
+    indoorType: '100% 室内',
+    driveTime: '约 25 分钟',
+    costLow: 170,
+    costHigh: 225,
+    fatigue: '中（先流汗后按摩回血）',
+    bestFor: '平时敲代码肩颈僵硬、想把 ¥250 下午预算用出最高幸福感',
+    routePoints: '385,122 295,116 215,58',
+    badges: [
+      { text: '程序员刚需SPA', cls: 'b-green' },
+      { text: '纯室内', cls: 'b-blue' },
+      { text: '可自由二选一', cls: 'b-green' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发 → 海虞北路「天羽羽毛球馆（天铭馆）」（约 10 分钟）' },
+      { t: '14:00', d: '订 2–3 片场地轻松双打 1.5 小时（不爱打球的同学可休息聊天或直接去按）' },
+      { t: '15:45', d: '转场至海虞南路「御足堂」等足浴 SPA，做 60–80 分钟肩颈推拿+足疗彻底回血' },
+      { t: '17:25', d: '神清气爽出发去王四酒家（兴福街店），17:40 开吃' }
+    ],
+    pois: [
+      '<strong>天羽羽毛球馆（天铭馆）</strong>：海虞北路12号金陵天铭国际大酒店贵宾楼三层（高德 4.4），☎ 19962680218。',
+      '<strong>御足堂（海虞南路店）</strong>：常熟市海虞南路46-8号（高德白领榜第1，4.4分）。注：常熟无本地天然温泉，市区足浴推拿更实际。'
+    ],
+    pros: '完美花在“程序员最受用的解压体验”上；运动完立刻按摩，反而比纯走路更不累；怕累的人可直接跳过打球。',
+    cons: '羽毛球需要换运动鞋/衣服（住希尔顿很方便回房拿）；12 人同时按摩需提前 1–2 天电话预约足够技师与多人包间。',
+    costDetail: '球场+球分摊 ¥30–45 + 足浴/肩颈推拿 ¥120–160(待核实门店价) + 打车 ¥20',
+    sources: [
+      { label: '高德·常熟羽毛球馆榜', url: 'https://ranks.amap.com/ranking/%E7%BE%BD%E6%AF%9B%E7%90%83%E9%A6%86/%E5%B8%B8%E7%86%9F%E5%B8%82/%E5%AE%B6%E5%BA%AD' },
+      { label: '高德·常熟白领推拿榜', url: 'https://ranks.amap.com/ranking/%E6%8E%A8%E6%8B%BF/%E5%B8%B8%E7%86%9F%E5%B8%82/%E7%99%BD%E9%A2%86' }
+    ]
+  },
+  {
+    id: 'F',
+    name: '方案 F｜沙家浜湿地芦苇荡摇橹船（延后晚餐可行版）',
+    tag: '湿地人文 · 车程较远',
+    categories: ['outdoor'],
+    indoorType: '全户外湿地',
+    driveTime: '约 70–80 分钟（往返）',
+    costLow: 170,
+    costHigh: 190,
+    fatigue: '中低',
+    bestFor: '团队明确想打卡沙家浜、且不介意往返多坐车',
+    routePoints: '385,122 468,192 215,58',
+    badges: [
+      { text: '5A景区', cls: 'b-blue' },
+      { text: '车程偏长', cls: 'b-red' },
+      { text: '16:30闭园', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿准时发车，前往东南方向沙家浜风景区（约 30–35 分钟）' },
+      { t: '14:20', d: '入园乘手摇船穿芦苇荡 + 逛横泾老街/国防园（冬季 16:00 停入园，16:30 闭园）' },
+      { t: '16:30', d: '准时离园返城北，车程约 35–40 分钟直赴王四酒家（兴福街店）' },
+      { t: '17:15', d: '抵达王四酒家稍作休息，17:30 开席' }
+    ],
+    pois: [
+      '<strong>沙家浜风景区</strong>：常熟市东南阳澄湖畔，距城西尚湖/虞山片区约 15–20km；淡季（12月）开放 08:30–16:30（16:00 停入园）。'
+    ],
+    pros: '因晚餐延至 17:30–18:00 后时间可跑通；湿地摇橹船和芦苇荡辨识度高。',
+    cons: '往返路程吃掉 1 小时以上；与王四酒家一南一北不顺路；冬季阳澄湖边湿度大风更冷，综合体验不如方案 A（尚湖）。',
+    costDetail: '淡季门票 ¥70–80 + 手摇船 ¥40 + 观光车 ¥25 + 往返打车 ¥35–45',
+    sources: [
+      { label: '沙家浜2026票价与开放时间', url: 'https://wenku.baidu.com/view/e60d5b00a017866fb84ae45c3b3567ec102ddcc4.html' },
+      { label: '沙家浜与尚湖距离说明', url: 'https://word.baidu.com/view/a5f60abb9a3143323968011ca300a6c30c22f185.html' }
+    ]
+  }
+];
+
+let currentFilter = 'all';
+let activePlanId = 'A';
+const pickedSet = new Set();
+
+function getBudget() {
+  const budgetPer = Math.max(0, Number(document.getElementById('budgetPer').value) || 0);
+  const headcount = Math.max(1, Number(document.getElementById('headcount').value) || 12);
+  const dinnerPer = Math.max(0, Number(document.getElementById('dinnerPer').value) || 0);
+  const totalPool = budgetPer * headcount;
+  const afternoonPer = Math.max(0, budgetPer - dinnerPer);
+  const afternoonTotal = afternoonPer * headcount;
+  return { budgetPer, totalPool, headcount, dinnerPer, afternoonPer, afternoonTotal };
+}
+
+function updateKPIs() {
+  const b = getBudget();
+  document.getElementById('kpiTotalPool').textContent = `¥${b.totalPool.toLocaleString()}`;
+  document.getElementById('kpiAfternoonPer').textContent = `¥${b.afternoonPer}`;
+  document.getElementById('kpiAfternoonTotal').textContent = `¥${b.afternoonTotal.toLocaleString()}`;
+}
+
+function highlightMap(planId) {
+  activePlanId = planId;
+  const p = PLANS.find(x => x.id === planId);
+  if (!p) return;
+  document.getElementById('routeLine').setAttribute('points', p.routePoints);
+  document.getElementById('mapActiveLabel').textContent = `当前高亮：${p.id} · ${p.driveTime}`;
+  document.querySelectorAll('.card').forEach(c => {
+    c.classList.toggle('active-card', c.dataset.id === planId);
+  });
+  document.querySelectorAll('#summaryBody tr').forEach(r => {
+    r.classList.toggle('selected-row', r.dataset.id === planId);
+  });
+}
+
+function updatePickedSummary() {
+  const el = document.getElementById('pickedSummary');
+  if (pickedSet.size === 0) {
+    el.textContent = '暂无（点击卡片右上角收藏）';
+  } else {
+    el.textContent = Array.from(pickedSet).sort().map(id => `方案 ${id}`).join('、');
+  }
+}
+
+function render() {
+  updateKPIs();
+  const b = getBudget();
+  const filtered = currentFilter === 'all'
+    ? PLANS
+    : PLANS.filter(p => p.categories.includes(currentFilter));
+
+  // Summary table
+  const tbody = document.getElementById('summaryBody');
+  tbody.innerHTML = filtered.map(p => `
+    <tr class="clickable ${p.id === activePlanId ? 'selected-row' : ''}" data-id="${p.id}">
+      <td><strong>方案 ${p.id}</strong></td>
+      <td>${p.tag}</td>
+      <td>${p.indoorType}</td>
+      <td>${p.driveTime}</td>
+      <td><strong>¥${p.costLow}–${p.costHigh}</strong></td>
+      <td>${p.fatigue}</td>
+      <td>${p.bestFor}</td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      highlightMap(tr.dataset.id);
+      const targetCard = document.querySelector(`.card[data-id="${tr.dataset.id}"]`);
+      if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  // Cards
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = filtered.map(p => {
+    const remainMin = b.afternoonPer - p.costHigh;
+    const remainMax = b.afternoonPer - p.costLow;
+    const fits = remainMin >= 0;
+    const picked = pickedSet.has(p.id);
+    return `
+      <article class="card ${p.id === activePlanId ? 'active-card' : ''}" data-id="${p.id}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${p.name}</h3>
+            <div class="badges">
+              ${p.badges.map(bg => `<span class="badge ${bg.cls}">${bg.text}</span>`).join('')}
+            </div>
+          </div>
+          <button class="pick-btn ${picked ? 'picked' : ''}" data-pick="${p.id}">
+            ${picked ? '★ 已收藏' : '☆ 收藏候选'}
+          </button>
+        </div>
+
+        <div class="meta-grid">
+          <div>环境类型<b>${p.indoorType}</b></div>
+          <div>路程总耗时<b>${p.driveTime}</b></div>
+          <div>下午预估/人<b>¥${p.costLow}–${p.costHigh}</b></div>
+        </div>
+
+        <ol class="timeline">
+          ${p.timeline.map(step => `<li><span class="t">${step.t}</span>${step.d}</li>`).join('')}
+        </ol>
+
+        <div class="poi-box">
+          ${p.pois.map(item => `<div>📍 ${item}</div>`).join('')}
+        </div>
+
+        <div class="pros-cons">
+          <div class="pros"><strong>优点：</strong>${p.pros}</div>
+          <div class="cons"><strong>注意：</strong>${p.cons}</div>
+        </div>
+
+        <div class="budget-bar">
+          <span>明细：${p.costDetail}</span>
+          <span class="${fits ? 'fit-ok' : 'fit-over'}">
+            ${fits ? `✅ 符合预算（余 ¥${remainMin}–${remainMax}/人）` : `⚠️ 高限略超 ¥${Math.abs(remainMin)}/人`}
+          </span>
+        </div>
+
+        <div class="sources">
+          来源（2026-12-07 查）：
+          ${p.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      highlightMap(card.dataset.id);
+    });
+  });
+
+  grid.querySelectorAll('.pick-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.pick;
+      if (pickedSet.has(id)) pickedSet.delete(id); else pickedSet.add(id);
+      updatePickedSummary();
+      render();
+    });
+  });
+
+  if (filtered.some(p => p.id === activePlanId)) {
+    highlightMap(activePlanId);
+  } else if (filtered.length > 0) {
+    highlightMap(filtered[0].id);
+  }
+}
+
+document.querySelectorAll('#filterTabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentFilter = tab.dataset.filter;
+    render();
+  });
+});
+
+['budgetPer', 'headcount', 'dinnerPer'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+});
+
+document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.nextElementSibling.classList.toggle('done', cb.checked);
+  });
+});
+
+render();
+</script>
+</body>
+</html>
