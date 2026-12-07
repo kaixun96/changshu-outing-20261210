@@ -126,7 +126,7 @@
 <body>
 <div class="wrap">
   <section class="hero">
-    <h1>常熟周四下午团建方案 & 真实交互地图（7 套方案 · 点评实查版）</h1>
+    <h1>常熟周四下午团建方案 & 真实交互地图（10 套独立方案 · 点评实查版）</h1>
     <p class="sub">2026年12月10日（周四） · 起点：常熟龙腾希尔顿酒店（富春江西路88号） → 晚餐：王四酒家·兴福街店（虞山北路兴福街358号）</p>
     <div class="pills">
       <span class="pill">⏰ 下午窗口：13:45 – 17:30/18:00（约 4 小时）</span>
@@ -196,11 +196,12 @@
 
   <div class="toolbar">
     <div class="tabs" id="filterTabs">
-      <button class="tab active" data-filter="all">全部 7 套方案</button>
-      <button class="tab" data-filter="hot">🔥 点评新挖顶流</button>
+      <button class="tab active" data-filter="all">全部 10 套方案</button>
+      <button class="tab" data-filter="hot">🔥 点评实查热门</button>
       <button class="tab" data-filter="indoor">纯室内不怕冷</button>
       <button class="tab" data-filter="outdoor">含自然/园林</button>
-      <button class="tab" data-filter="relax">轻松躺平/社交</button>
+      <button class="tab" data-filter="relax">轻松躺平/茶歇</button>
+      <button class="tab" data-filter="social">互动社交/竞技</button>
     </div>
     <div style="font-size:13px;color:var(--muted)">
       已收藏候选：<strong id="pickedSummary" style="color:var(--primary)">暂无（点卡片右上角收藏）</strong>
@@ -454,10 +455,10 @@ const PLANS = [
   },
   {
     id: 'C',
-    name: '方案 C｜室内卡丁车排位赛 + 琴湖溪里/印象城商圈',
+    name: '方案 C｜室内卡丁车排位赛（酷漂e族 / 极客卡丁）',
     tag: '速度竞技 · 团建PK',
-    dpStat: '印象城/琴湖溪里核心商圈',
-    categories: ['indoor'],
+    dpStat: '印象城 / 琴湖溪里核心商圈',
+    categories: ['indoor', 'social'],
     indoorType: '100% 室内',
     driveTime: '约 15–20 分钟',
     costLow: 150,
@@ -472,53 +473,152 @@ const PLANS = [
     timeline: [
       { t: '13:45', d: '希尔顿出发 → 印象城「酷漂e族卡丁车」或酒店旁「琴湖溪里 2F 极客卡丁」' },
       { t: '14:05', d: '12 人分两组刷 2–3 轮电动卡丁车计时赛（每轮约 8 分钟），决出团队最快圈速' },
-      { t: '15:45', d: '在印象城顺路加场「月宫3D影院足道（¥105）」或咖啡厅复盘聊天' },
+      { t: '15:45', d: '在商圈咖啡厅复盘聊天、自由小憩' },
       { t: '17:20', d: '打车 12 分钟前往王四酒家（兴福街店）吃晚饭' }
     ],
     pois: [
       '<strong>酷漂e族卡丁车（印象城店）</strong>：海虞南路88号印象城内，工作日 13:00–22:00。',
       '<strong>极客卡丁赛车运动馆</strong>：琴湖路58号琴湖溪里花园城2F（紧邻希尔顿）。'
     ],
-    pros: '距离酒店最近、100% 室内、不伤腿；且印象城楼内同时有高分影院足道和咖啡店，方便灵活拼接。',
+    pros: '距离酒店最近、100% 室内、不伤腿；刷圈速天然有团建竞技感。',
     cons: '极客卡丁赛道偏入门；酷漂多轮团购价与是否包场需提前电话或点评 App 核实。',
-    costDetail: '卡丁车 2–3 轮预估 ¥100–160 + 咖啡/休闲 ¥35–50 + 打车 ¥15',
+    costDetail: '卡丁车 2–3 轮预估 ¥100–160 + 咖啡 ¥35–50 + 打车 ¥15',
     sources: [
       { label: '新浪·酷漂e族印象城店', url: 'https://auto.sina.cn/2026-07-28/detail-inikivui0431363.d.html?vt=4' },
       { label: '高德·印象城常熟店', url: 'https://www.amap.com/place/B02000J395' }
     ]
   },
   {
-    id: 'D',
-    name: '方案 D｜12人轰趴馆包场 / 双桌剧本杀 / 非遗陶艺 DIY',
-    tag: '私密社交 · 手作DIY',
-    dpStat: '山有木手作上榜点评休闲榜',
-    categories: ['indoor', 'relax'],
+    id: 'DIY',
+    name: '方案 DIY｜非遗陶艺手作体验（山有木手作 · 点评DIY榜#1）',
+    tag: '手作体验 · 伴手礼',
+    dpStat: '4.7★ · 250条 · 陶艺¥108',
+    categories: ['hot', 'indoor', 'relax'],
+    indoorType: '100% 室内',
+    driveTime: '约 15–20 分钟',
+    costLow: 110,
+    costHigh: 150,
+    bestFor: '想安静动手做件专属陶艺/漆扇/香囊、距离希尔顿极近',
+    routeKeys: ['hilton', 'qinhuxili', 'wangsi'],
+    badges: [
+      { text: '🔥 点评DIY榜 #1', cls: 'b-dp' },
+      { text: '实查团购 ¥108', cls: 'b-green' },
+      { text: '琴湖片区近酒店', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，5–10 分钟到琴川街道明日星洲「山有木手作」' },
+      { t: '14:00', d: '陶艺拉坯 + 手捏 + 彩绘（约 2–2.5 小时），也可自选漆扇、香囊或石膏娃娃' },
+      { t: '16:30', d: '结束前往兴福片区茶室稍坐或直接前往王四酒家' },
+      { t: '17:30', d: '王四酒家（兴福街店）开席' }
+    ],
+    pois: [
+      '<strong>山有木手作·陶艺·非遗·团建DIY</strong>：琴川街道明日星洲25幢108号（琴湖片区），点评 <strong>4.7★ · 250条</strong>，12:00起营业；实查团购 <strong>单人陶艺拉坯+捏塑+彩绘 ¥108</strong> / 石膏娃娃 ¥48。'
+    ],
+    pros: '大众点评 DIY 榜第 1、离希尔顿极近、团购价实惠、女生和文艺同学接受度高。',
+    cons: '实查评价避坑（昨天/10月）：① <strong>陶瓷成品需烧制 1–2 周后才能取/寄</strong>（不能当天带走）；② 门口不好停车；③ 12 人需提前约好老师。',
+    costDetail: '点评实查陶艺团购 ¥108 + 饮品 ¥20 + 打车 ¥15',
+    sources: [
+      { label: '大众点评·山有木手作详情页（2026-12-07实查）', url: 'https://www.dianping.com/shop/iXtFQY0T3juS8o7Z' }
+    ]
+  },
+  {
+    id: 'HP',
+    name: '方案 轰趴｜12人轰趴馆独享包场（麻将/掼蛋/KTV/台球）',
+    tag: '私密包场 · 自由玩',
+    dpStat: '高德 4.0–4.1★ 市区轰趴',
+    categories: ['indoor', 'social', 'relax'],
     indoorType: '100% 室内私密',
     driveTime: '约 20 分钟',
-    costLow: 120,
-    costHigh: 195,
-    bestFor: '想关起门来全员互动（轰趴/剧本杀）或体验非遗陶艺团建 DIY',
-    routeKeys: ['hilton', 'ti', 'wanda', 'wangsi'],
+    costLow: 110,
+    costHigh: 180,
+    bestFor: '12人想关起门来各玩各的（掼蛋/麻将/KTV/台球/主机游戏），完全不尬场',
+    routeKeys: ['hilton', 'ti', 'wangsi'],
     badges: [
-      { text: '雨天备选', cls: 'b-blue' },
-      { text: '点评上榜DIY', cls: 'b-dp' },
+      { text: '12人刚好包场', cls: 'b-green' },
+      { text: '雨天首选', cls: 'b-blue' },
       { text: '零体力消耗', cls: 'b-green' }
     ],
     timeline: [
-      { t: '13:45', d: '希尔顿出发，10–15 分钟到达市区场地' },
-      { t: '14:00', d: '三选一：① 轰趴馆 12 人包场（掼蛋/麻将/台球/KTV）；② 2 桌 6 人剧本杀；③ 「山有木手作」陶艺/非遗团建 DIY' },
-      { t: '17:15', d: '结束整队，打车 10–15 分钟直达王四酒家（兴福街店）' }
+      { t: '13:45', d: '希尔顿出发，10–15 分钟到达市区轰趴馆' },
+      { t: '14:00', d: '包场独享 3–3.5 小时：打牌组开 2 桌掼蛋/麻将，娱乐组唱 K / 打台球 / 玩 Switch' },
+      { t: '17:15', d: '整队打车 10–15 分钟直奔王四酒家（兴福街店）吃晚饭' }
     ],
     pois: [
-      '<strong>山有木手作·陶艺·非遗·团建DIY</strong>：琴川街道明日星洲25幢108号（琴湖片区，近希尔顿！），点评 <strong>4.7★ · 250条 · DIY热门榜#1</strong>，12:00起营业；实查团购 <strong>单人陶艺拉坯+捏塑+彩绘 ¥108</strong>（石膏娃娃 ¥48，另有漆扇/香囊）。<strong>避坑</strong>：成品需烧制 1–2 周后才能取/寄、门口不好停车。',
-      '<strong>剧本杀/轰趴</strong>：稀里糊图剧本杀（万达金福街2F，☎ 18706237002）、T·I推理空间（泰安街142号）、梦歌轰趴馆（支川路103号，高德4.1）。'
+      '<strong>梦歌轰趴馆</strong>：常熟市支川路103号（高德 4.1★）；<strong>雅歌娱乐商务轰趴馆</strong>：环城南路3号（高德 4.0★）；<strong>爱尚轰趴馆</strong>：闽江东路9号星光天地F5（高德 3.6★）。'
     ],
-    pros: '12 人规模刚好包场或开两桌；新增点评休闲榜上榜的「山有木手作·陶艺非遗DIY」，给不爱打牌的团队新选择。',
-    cons: '周四下午场需提前 1–2 天预约锁场地和老师/DM；轰趴馆环境参差，建议先在点评 App 看实拍图。',
-    costDetail: '包场/剧本杀/DIY 预估 ¥90–150 + 饮品零食 ¥25 + 打车 ¥15',
+    pros: '全员在同一屋檐下又可按兴趣自由分组，社交压力最小、3.5h 刚好无缝衔接晚饭。',
+    cons: '高德轰趴馆环境质感参差，周四下午包场价与设备状态需提前电话或在点评 App 看最新实拍核实。',
+    costDetail: '下午包场分摊预估 ¥80–130 + 零食饮料 ¥30 + 打车 ¥15',
     sources: [
-      { label: '大众点评·常熟休闲娱乐榜', url: 'https://www.dianping.com/changshu/ch30' },
-      { label: '高德·稀里糊图剧本杀', url: 'https://www.amap.com/place/B0HGVAONL6' }
+      { label: '高德·常熟轰趴馆榜', url: 'https://ranks.amap.com/ranking/%E8%BD%B0%E8%B6%B4%E9%A6%86/%E5%B8%B8%E7%86%9F%E5%B8%82/%E5%AD%A6%E7%94%9F' }
+    ]
+  },
+  {
+    id: 'JBS',
+    name: '方案 剧本杀｜双桌沉浸推理专场（12人分 2 桌 6 人本）',
+    tag: '烧脑社交 · 3.5h正好',
+    dpStat: '万达 / 泰安街在营门店',
+    categories: ['indoor', 'social'],
+    indoorType: '100% 室内',
+    driveTime: '约 20 分钟',
+    costLow: 100,
+    costHigh: 160,
+    bestFor: '爱推理/欢乐机制本的团队，3.5 小时正好卡在 17:30 吃晚饭',
+    routeKeys: ['hilton', 'wanda', 'wangsi'],
+    badges: [
+      { text: '2桌6人完美成局', cls: 'b-green' },
+      { text: '时长刚好3.5h', cls: 'b-blue' },
+      { text: '万达近王四', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发 → 万达广场「稀里糊图」或市区泰安街「T·I推理空间」' },
+      { t: '14:00', d: '12 人分成 2 桌 6 人欢乐/阵营/推理本（务必选 3–3.5h 短本，避免拖堂）' },
+      { t: '17:20', d: '复盘结束，万达打车向南约 10 分钟直达王四酒家（兴福街店）' }
+    ],
+    pois: [
+      '<strong>稀里糊图剧本杀</strong>：万达广场金福街二楼11幢220-221，☎ 18706237002（离王四酒家仅 ~2km）。',
+      '<strong>T·I推理空间·剧本杀（常熟店）</strong>：常熟市泰安街142号（市区老城近）。'
+    ],
+    pros: '12 人刚好拆成 2 个黄金 6 人局；破冰和互动极强；饭桌上还能继续复盘聊剧情。',
+    cons: '需提前 1–2 天电话锁定周四下午 2 名 DM 与合适时长剧本；不爱看本子的同学可能会累。',
+    costDetail: '单人剧本杀预估 ¥80–130 + 饮品 ¥15 + 打车 ¥15',
+    sources: [
+      { label: '高德·稀里糊图剧本杀', url: 'https://www.amap.com/place/B0HGVAONL6' },
+      { label: '高德·T·I推理空间', url: 'https://www.amap.com/place/B0LAP5KDV8' }
+    ]
+  },
+  {
+    id: 'MS',
+    name: '方案 密室｜实景密室逃脱组队闯关（12人分 2 队）',
+    tag: '团队协作 · 刺激解谜',
+    dpStat: '高德白领榜 3.9–4.2★',
+    categories: ['indoor', 'social'],
+    indoorType: '100% 室内',
+    driveTime: '约 20 分钟',
+    costLow: 120,
+    costHigh: 210,
+    bestFor: '喜欢机关解谜、团队协作配合、节奏比剧本杀更紧凑的队伍',
+    routeKeys: ['hilton', 'fangta', 'wanda', 'wangsi'],
+    badges: [
+      { text: '团队协作拉满', cls: 'b-green' },
+      { text: '可选非恐怖主题', cls: 'b-blue' },
+      { text: '需提前约场次', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发 → 方塔东街「无间密室」或万达金街「魔异密室逃脱」' },
+      { t: '14:10', d: '12 人分 2 队（每队 6 人）挑战实景主题（1 场约 60–90 分钟，可连刷 1 场或换主题再刷 1 场）' },
+      { t: '16:15', d: '结束后在方塔街 / 万达广场喝奶茶咖啡复盘吐槽，轻松等饭点' },
+      { t: '17:20', d: '打车 10 分钟抵达王四酒家（兴福街店）开吃' }
+    ],
+    pois: [
+      '<strong>无间密室（方塔步行街店）</strong>：方塔东街2号楼致青春时尚广场4楼（高德白领榜 4.2★）。',
+      '<strong>魔异密室逃脱（常熟万达店）</strong>：万达广场金街22幢227（9号门出口对面，高德白领榜 3.9★，距王四仅 ~2km）。'
+    ],
+    pros: '比剧本杀节奏更快、代入感强，团队解谜配合天然适合工程师群体；单场时间灵活。',
+    cons: '务必提前确认有哪些<strong>非恐怖/微恐机械主题</strong>（照顾怕黑怕吓的同事）及周四下午场是否开放与团购价。',
+    costDetail: '密室 1–2 场预估 ¥90–170 + 奶茶咖啡 ¥20 + 打车 ¥15',
+    sources: [
+      { label: '高德·苏州/常熟密室白领榜', url: 'https://ranks.amap.com/ranking/%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%B1/%E8%8B%8F%E5%B7%9E%E5%B8%82/%E7%99%BD%E9%A2%86' }
     ]
   },
   {
@@ -582,7 +682,9 @@ const POI_DIRECTORY = [
   { name:'山有木手作·陶艺·非遗·团建DIY', cat:'非遗手作', area:'常熟市', rating:'点评常熟休闲榜上榜', price:'待查团购', coordKey:null },
   { name:'酷漂e族卡丁车(印象城店) / 极客卡丁', cat:'室内卡丁车', area:'印象城 / 琴湖溪里2F', rating:'室内电动卡丁车', price:'2–3轮预估 ¥100–160', coordKey:'yinxiang', color:'#0e7a5c' },
   { name:'天羽羽毛球馆(天铭馆)', cat:'室内运动', area:'海虞北路12号天铭大酒店3F', rating:'高德 4.4★（羽毛球榜#1）', price:'场地分摊约 ¥30–45/人', coordKey:'tianming', color:'#0e7a5c' },
-  { name:'稀里糊图剧本杀 / T·I推理空间', cat:'剧本杀', area:'万达金福街2F / 泰安街142号', rating:'高德在营门店（可开2桌6人本）', price:'预估 ¥80–130/人', coordKey:'wanda', color:'#0e7a5c' }
+  { name:'稀里糊图剧本杀 / T·I推理空间', cat:'剧本杀', area:'万达金福街2F / 泰安街142号', rating:'高德在营门店（可开2桌6人本）', price:'预估 ¥80–130/人', coordKey:'wanda', color:'#0e7a5c' },
+  { name:'无间密室(方塔步行街店) / 魔异密室(万达店)', cat:'密室逃脱', area:'方塔东街致青春4F / 万达金街22幢', rating:'高德白领榜 4.2★ / 3.9★', price:'预估 ¥90–170/人', coordKey:'fangta', color:'#0e7a5c' },
+  { name:'梦歌轰趴馆 / 雅歌娱乐商务轰趴馆', cat:'轰趴馆', area:'支川路103号 / 环城南路3号', rating:'高德榜单 4.1★ / 4.0★', price:'包场分摊预估 ¥80–130/人', coordKey:'ti', color:'#0e7a5c' }
 ];
 
 let map, routeLayer, markers = {};
