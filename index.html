@@ -126,7 +126,7 @@
 <body>
 <div class="wrap">
   <section class="hero">
-    <h1>常熟周四下午团建方案 & 真实交互地图（10 套独立方案 · 点评实查版）</h1>
+    <h1>常熟周四下午团建方案 & 真实交互地图（11 套独立方案 · 点评实查版）</h1>
     <p class="sub">2026年12月10日（周四） · 起点：常熟龙腾希尔顿酒店（富春江西路88号） → 晚餐：王四酒家·兴福街店（虞山北路兴福街358号）</p>
     <div class="pills">
       <span class="pill">⏰ 下午窗口：13:45 – 17:30/18:00（约 4 小时）</span>
@@ -196,7 +196,7 @@
 
   <div class="toolbar">
     <div class="tabs" id="filterTabs">
-      <button class="tab active" data-filter="all">全部 10 套方案</button>
+      <button class="tab active" data-filter="all">全部 11 套方案</button>
       <button class="tab" data-filter="hot">🔥 点评实查热门</button>
       <button class="tab" data-filter="indoor">纯室内不怕冷</button>
       <button class="tab" data-filter="outdoor">含自然/园林</button>
@@ -622,6 +622,41 @@ const PLANS = [
     ]
   },
   {
+    id: 'PY',
+    name: '方案 攀岩｜室内抱石 / 攀岩体验（引力攀岩 / 天虹岩舞空间）',
+    tag: '硬核运动 · 抱石解谜',
+    dpStat: '常熟本地室内攀岩（实价待核）',
+    categories: ['indoor', 'social'],
+    indoorType: '100% 室内',
+    driveTime: '约 20 分钟',
+    costLow: 80,
+    costHigh: 150,
+    bestFor: '工程师爱“用身体解路线题”、纯室内流汗互动、不爱坐着打牌的队伍',
+    routeKeys: ['hilton', 'fuhan', 'wangsi'],
+    badges: [
+      { text: '纯室内运动', cls: 'b-blue' },
+      { text: '团队刷线氛围好', cls: 'b-green' },
+      { text: '营业/价格待App核实', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，打车约 12–15 分钟到常熟室内攀岩馆（天虹商圈/市区）' },
+      { t: '14:05', d: '新手热身 + 租攀岩鞋/镁粉 + 抱石/顶绳自由刷线（2 小时刚好手臂力竭、不伤膝盖留力给周五爬山）' },
+      { t: '16:15', d: '周边咖啡厅休息补水或顺路去天虹/印象城稍作放松' },
+      { t: '17:30', d: '打车 10 分钟抵达王四酒家（兴福街店）大口吃肉补充蛋白质' }
+    ],
+    pois: [
+      '<strong>引力攀岩（常熟室内抱石馆）</strong>：常熟本地室内抱石攀岩馆（2025年底开业线索，具体地址、周四下午营业时间与次卡/租鞋价待在大众点评 App 核实）。',
+      '<strong>常熟岩舞空间攀岩馆（天虹店）</strong>：海虞北路33号天虹购物中心1F服务台旁（距王四仅 ~3km，需核实当期是否在营及成人墙比例）。注：虞山户外野抱因周五已安排虞山故不建议。'
+    ],
+    pros: '室内抱石天然契合工程师“解谜+互助加油”气质；主要练上肢与核心，2 小时畅爬后吃王四酒家极爽。',
+    cons: '常熟室内攀岩馆选择比苏州市区少，<strong>务必先在点评/美团 App 核实当日是否正常营业、成人抱石面积及 12 人同时租鞋库存</strong>；对纯新手小臂消耗较大。',
+    costDetail: '单次门票+租岩鞋/镁粉预估 ¥70–130（待向岩馆确认）+ 饮品打车 ¥20',
+    sources: [
+      { label: '常熟室内攀岩线索（引力攀岩/岩舞空间）', url: 'https://www.douyin.com/search/%E5%B8%B8%E7%86%9F%E5%93%AA%E9%87%8C%E8%83%BD%E6%94%80%E5%B2%A9' },
+      { label: '岩舞空间天虹店地址参考', url: 'http://tbuz.com.cn/poi/info/18138838' }
+    ]
+  },
+  {
     id: 'F',
     name: '方案 F｜沙家浜湿地芦苇荡摇橹船（较远备选）',
     tag: '湿地人文 · 车程最远',
@@ -684,7 +719,8 @@ const POI_DIRECTORY = [
   { name:'天羽羽毛球馆(天铭馆)', cat:'室内运动', area:'海虞北路12号天铭大酒店3F', rating:'高德 4.4★（羽毛球榜#1）', price:'场地分摊约 ¥30–45/人', coordKey:'tianming', color:'#0e7a5c' },
   { name:'稀里糊图剧本杀 / T·I推理空间', cat:'剧本杀', area:'万达金福街2F / 泰安街142号', rating:'高德在营门店（可开2桌6人本）', price:'预估 ¥80–130/人', coordKey:'wanda', color:'#0e7a5c' },
   { name:'无间密室(方塔步行街店) / 魔异密室(万达店)', cat:'密室逃脱', area:'方塔东街致青春4F / 万达金街22幢', rating:'高德白领榜 4.2★ / 3.9★', price:'预估 ¥90–170/人', coordKey:'fangta', color:'#0e7a5c' },
-  { name:'梦歌轰趴馆 / 雅歌娱乐商务轰趴馆', cat:'轰趴馆', area:'支川路103号 / 环城南路3号', rating:'高德榜单 4.1★ / 4.0★', price:'包场分摊预估 ¥80–130/人', coordKey:'ti', color:'#0e7a5c' }
+  { name:'梦歌轰趴馆 / 雅歌娱乐商务轰趴馆', cat:'轰趴馆', area:'支川路103号 / 环城南路3号', rating:'高德榜单 4.1★ / 4.0★', price:'包场分摊预估 ¥80–130/人', coordKey:'ti', color:'#0e7a5c' },
+  { name:'引力攀岩 / 岩舞空间攀岩馆(天虹店)', cat:'室内攀岩', area:'海虞北路33号天虹1F / 常熟市区', rating:'常熟本地室内攀岩（当期营业待App核实）', price:'门票+租鞋预估 ¥70–130/人', coordKey:'fuhan', color:'#0e7a5c' }
 ];
 
 let map, routeLayer, markers = {};
