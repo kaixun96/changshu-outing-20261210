@@ -122,7 +122,7 @@
     <div class="pills">
       <span class="pill">💰 下午硬上限：全队合计 ≤ ¥1,000（含打车）</span>
       <span class="pill">⏰ 下午窗口：13:45 – 17:30/18:00</span>
-      <span class="pill">☁️ 天气：阴转多云 4℃–9℃ · 日落 16:55</span>
+      <span class="pill">☀️ 天气：阴转晴 1℃–9℃ · 微风无雨 · 日落 16:55</span>
       <span class="pill">🦞 晚饭吃大餐：下午控预算 + 不吃太饱</span>
     </div>
   </section>
@@ -163,7 +163,7 @@
       </div>
       <div class="note-small">说明：打车按 12 人分 3–4 辆网约车两程合计约 ¥180 预留；若团队大巴可用，把“打车预留”改成 0 即可自动释放 ¥180 空间。</div>
       <div class="dinner-note">
-        <strong>🍽️ 衔接晚餐策略</strong>：晚上江南宴菜品极硬，下午严选 <strong>5 套全队 ≤ ¥1,000（含打车）</strong>、<strong>无需自带装备且不出臭汗</strong> 的方案（已排除羽毛球、桌球及超预算的足浴SPA/密室/剧本杀/卡丁车），兼顾“微走动腾肚子”与体面赴宴。
+        <strong>🍽️ 衔接晚餐策略</strong>：晚上江南宴菜品极硬，下午严选 <strong>4 套全队 ≤ ¥1,000（含打车）</strong>、<strong>无需自带装备且不出臭汗</strong> 的方案（已排除羽毛球、桌球、汤泉及超预算项目），周四天气最新预报转晴无雨，非常适合轻户外腾肚子或茶馆/棋牌小聚。
       </div>
     </div>
 
@@ -183,11 +183,10 @@
 
   <div class="toolbar">
     <div class="tabs" id="filterTabs">
-      <button class="tab active" data-filter="all">全部 5 套（均 ≤ ¥1,000）</button>
+      <button class="tab active" data-filter="all">全部 4 套（均 ≤ ¥1,000）</button>
       <button class="tab" data-filter="active">徒步腾肚子（免装备）</button>
-      <button class="tab" data-filter="indoor">纯室内不怕冷</button>
       <button class="tab" data-filter="outdoor">含园林/自然</button>
-      <button class="tab" data-filter="chill">喝茶/打牌/躺平</button>
+      <button class="tab" data-filter="chill">喝茶/打牌</button>
     </div>
   </div>
 
@@ -215,8 +214,8 @@
     <ul class="checklist" id="checklist">
       <li><input type="checkbox" id="c1"><label for="c1">确认周四下午团队大巴是否可用（若可用可省下 ¥180 车费，方案 1/2/5 预算更宽裕）。</label></li>
       <li><input type="checkbox" id="c2"><label for="c2">若选 <strong>方案 1（尚湖徒步）</strong>：提前 1 天在携程/官方小程序锁淡季线上大门票（约 ¥50/人），注意 16:00 停止入园、16:30 闭园。</label></li>
-      <li><input type="checkbox" id="c3"><label for="c3">若选 <strong>方案 3（茶馆）或 方案 5（自助棋牌）</strong>：提前 1 天电话锁定茶馆 12 人座位或 3 间相邻包厢。</label></li>
-      <li><input type="checkbox" id="c4"><label for="c4">若选 <strong>方案 4（富韩汤泉）</strong>：提前用大众点评购买 24h 成人浴资券（实查 ¥59.9/人），并提醒大家场内吃喝/足浴为自费项。</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">若选 <strong>方案 3（茶馆）或 方案 4（自助棋牌）</strong>：提前 1 天电话锁定茶馆 12 人座位或 3 间相邻包厢。</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">周四最新预报 <strong>1℃–9℃ 阴转晴、西北风&lt;3级</strong>（周三有小雨），提醒大家穿厚外套和防滑舒适鞋，户外 16:15 前收尾。</label></li>
     </ul>
   </section>
 
@@ -313,7 +312,7 @@ const PLANS = [
       '<strong>曾赵园 / 燕园 / 方塔园</strong>：均在常熟老城核心区，步行串联零门票（仅方塔登塔自选 ¥5）。'
     ],
     pros: '全队总开销不到 ¥560，自由度最高，轻松走 1 万步不出臭汗、边走边聊刚好腾肚子迎接大餐。',
-    cons: '户外停留时间较长，4℃–9℃ 需穿保暖外套；如遇小雨建议直接切方案 4 或方案 5。',
+    cons: '户外停留时间较长，1℃–9℃ 需穿保暖外套；如遇临时降温建议直接切方案 3 或方案 4。',
     costDetail: '门票 ¥0 + 热饮咖啡 ¥25–32 × 人数 + 打车'
   },
   {
@@ -344,32 +343,7 @@ const PLANS = [
   },
   {
     id: '4',
-    name: '方案 4｜富韩汤泉基础浴资躺平（洗完清清爽爽去赴宴）',
-    tag: '纯室内最暖和 · 实查¥59.9',
-    categories: ['indoor', 'chill'],
-    indoorType: '100% 恒温室内',
-    actCalc: (n) => ({ low: Math.round(n * 59.9), high: Math.round(n * 59.9) }),
-    routeKeys: ['hilton', 'fuhan', 'yueshanxuan'],
-    badges: [
-      { text: '🔥 点评4.5★ · 7929条', cls: 'b-dp' },
-      { text: '实查浴资 ¥59.9', cls: 'b-green' },
-      { text: '纯室内不怕冷', cls: 'b-blue' }
-    ],
-    timeline: [
-      { t: '13:45', d: '希尔顿出发，打车 12 分钟到海虞北路55号「富韩汤泉（常熟店）」' },
-      { t: '14:00', d: '泡汤洗浴 + 汗蒸出微汗排毒 + 2楼休息大厅/格子铺躺平（不点场内餐食，把胃留给晚饭）' },
-      { t: '17:15', d: '洗完清清爽爽换装集合，打车向西 10 分钟直达阅山轩吃江南宴' }
-    ],
-    pois: [
-      '<strong>富韩汤泉（常熟店）</strong>：海虞北路55号，☎ 0512-52988988，全天营业；实查点评团购 <strong>24h成人浴资 ¥59.9</strong>（原价¥89，年售3.1万+）。'
-    ],
-    pros: '4℃–9℃ 阴天最暖和；泡完汤蒸完汗直接冲干净体面去吃大餐；全队 12 人浴资仅 ¥719，含打车稳压 ¥900 左右。',
-    cons: '场内吃喝、棋牌包间、足浴搓澡均需另付费（超出 ¥1,000 部分可由个人按需自费）；女汤仅 2 个小池。',
-    costDetail: '浴资 ¥59.9 × 人数 + 打车费（不点场内收费项）'
-  },
-  {
-    id: '5',
-    name: '方案 5｜自助棋牌室 3 间包厢（掼蛋 / 麻将 / 桌游）',
+    name: '方案 4｜自助棋牌室 3 间包厢（掼蛋 / 麻将 / 桌游）',
     tag: '纯室内备选 · 社交零压力',
     categories: ['indoor', 'chill'],
     indoorType: '100% 室内包厢',
@@ -378,7 +352,7 @@ const PLANS = [
     badges: [
       { text: '💰 全队仅 ¥540–680', cls: 'b-green' },
       { text: '12人正好3桌', cls: 'b-blue' },
-      { text: '雨天兜底', cls: 'b-blue' }
+      { text: '纯室内不怕冷', cls: 'b-blue' }
     ],
     timeline: [
       { t: '13:45', d: '希尔顿出发，10–15 分钟到万达「久雀自助棋牌茶室」或琴湖周边自助棋牌' },
@@ -402,7 +376,6 @@ function initMap() {
   const labels = {
     hilton: ['起点：常熟龙腾希尔顿酒店', '#0f6cbd'],
     yueshanxuan: ['终点：阅山轩（兴福片区）', '#d97706'],
-    fuhan: ['富韩汤泉(常熟店) · 浴资¥59.9', '#0e7a5c'],
     wanda: ['久雀自助棋牌茶室(万达店)', '#0e7a5c'],
     zengzhao: ['曾赵园(免费)', '#0e7a5c'],
     yanyuan: ['燕园 / 泠泉·燕园', '#0e7a5c'],
