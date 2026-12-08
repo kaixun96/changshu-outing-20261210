@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>常熟周四下午团建方案 & 真实地图 · 2026年12月10日（点评实查版）</title>
+<title>常熟周四下午轻预算团建方案（总费用 ≤ ¥1,000）· 2026年12月10日</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
@@ -34,17 +34,17 @@
     color: var(--text);
     line-height: 1.55;
   }
-  .wrap { max-width: 1220px; margin: 0 auto; padding: 22px 16px 64px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 64px; }
   .hero {
-    background: linear-gradient(135deg, #0b4f8c 0%, #11698e 52%, #19857b 100%);
+    background: linear-gradient(135deg, #0b4f8c 0%, #0e7a5c 100%);
     color: #fff; border-radius: 18px; padding: 24px 26px;
-    box-shadow: 0 10px 28px rgba(15, 108, 189, 0.18); margin-bottom: 18px;
+    box-shadow: 0 10px 28px rgba(15, 108, 189, 0.16); margin-bottom: 18px;
   }
   .hero h1 { margin: 0 0 8px; font-size: 23px; }
   .hero .sub { opacity: 0.92; font-size: 13.5px; margin: 0 0 14px; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
-  .top-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; margin-bottom: 18px; }
+  .top-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-bottom: 18px; }
   @media (max-width: 900px) { .top-grid { grid-template-columns: 1fr; } }
   .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
   .panel h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -60,9 +60,8 @@
   .kpi .k-val { font-size: 20px; font-weight: 700; color: var(--primary); }
   .kpi.green .k-val { color: var(--accent); }
   .note-small { font-size: 12px; color: var(--muted); margin-top: 10px; }
-  .alert-wangsi { margin-top: 12px; background: var(--dp-soft); border: 1px solid #ffd5c2; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; }
-  .alert-wangsi strong { color: #c43c00; }
-  #map { width: 100%; height: 330px; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
+  .dinner-note { margin-top: 12px; background: var(--warn-soft); border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #78350f; }
+  #map { width: 100%; height: 310px; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
   .map-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 12px; }
@@ -89,10 +88,7 @@
   .b-blue { background: var(--primary-soft); color: var(--primary); }
   .b-green { background: var(--accent-soft); color: var(--accent); }
   .b-warn { background: var(--warn-soft); color: var(--warn); }
-  .b-red { background: var(--danger-soft); color: var(--danger); }
   .b-dp { background: var(--dp-soft); color: #c43c00; }
-  .pick-btn { border: 1px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .pick-btn.picked { background: var(--primary); color: #fff; }
   .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f8fafc; border-radius: 10px; padding: 9px 10px; font-size: 12px; }
   .meta-grid b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
   .timeline { margin: 0; padding-left: 16px; font-size: 13px; }
@@ -110,11 +106,6 @@
   .budget-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12.5px; }
   .fit-ok { color: var(--accent); font-weight: 700; }
   .fit-over { color: var(--danger); font-weight: 700; }
-  .sources { font-size: 11.5px; color: var(--muted); }
-  .sources a { color: var(--primary); text-decoration: none; }
-  .sources a:hover { text-decoration: underline; }
-  .dir-search { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; width: 260px; max-width: 100%; }
-  .dp-tag { display: inline-block; background: var(--dp-soft); color: #c43c00; border-radius: 6px; padding: 2px 6px; font-size: 11.5px; font-weight: 600; }
   .checklist { list-style: none; padding: 0; margin: 0; }
   .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
   .checklist li:last-child { border-bottom: none; }
@@ -126,85 +117,77 @@
 <body>
 <div class="wrap">
   <section class="hero">
-    <h1>常熟周四下午团建方案 & 真实交互地图（11 套独立方案 · 点评实查版）</h1>
-    <p class="sub">2026年12月10日（周四） · 起点：常熟龙腾希尔顿酒店（富春江西路88号） → 晚餐：王四酒家·兴福街店（虞山北路兴福街358号）</p>
+    <h1>常熟周四下午轻预算方案（全队总费用 ≤ ¥1,000）</h1>
+    <p class="sub">2026年12月10日（周四） · 起点：常熟龙腾希尔顿酒店 → 晚餐：阅山轩假日休闲酒店（虞山林场鹤顶上88号，兴福寺旁）</p>
     <div class="pills">
-      <span class="pill">⏰ 下午窗口：13:45 – 17:30/18:00（约 4 小时）</span>
-      <span class="pill">☁️ 天气预报：阴转多云 4℃–9℃ · 日落 16:55</span>
-      <span class="pill">🚫 排除项：不爬虞山（周五上午已安排）</span>
-      <span class="pill">🧡 已接入大众点评实查（2026-12-07）+ 真实 OSM 地图</span>
+      <span class="pill">💰 下午硬上限：全队合计 ≤ ¥1,000（含打车）</span>
+      <span class="pill">⏰ 下午窗口：13:45 – 17:30/18:00</span>
+      <span class="pill">☁️ 天气：阴转多云 4℃–9℃ · 日落 16:55</span>
+      <span class="pill">🦞 晚饭吃大餐：下午控预算 + 不吃太饱</span>
     </div>
   </section>
 
   <section class="top-grid">
     <div class="panel">
       <h2>
-        <span>💰 实时预算测算器</span>
-        <span style="font-size:12px;font-weight:400;color:var(--muted)">按实到人数核算 · 人均 ¥400</span>
+        <span>💰 全队 ¥1,000 预算锁死测算器</span>
+        <span style="font-size:12px;font-weight:400;color:var(--muted)">含活动费 + 市内打车总计</span>
       </h2>
       <div class="calc-row">
         <div class="calc-box">
-          <label>人均总预算（元/人）</label>
-          <input id="budgetPer" type="number" value="400" step="10" min="0" />
+          <label>下午全队硬上限（元）</label>
+          <input id="teamCap" type="number" value="1000" step="50" min="0" />
         </div>
         <div class="calc-box">
           <label>实到人数（人）</label>
           <input id="headcount" type="number" value="12" step="1" min="1" max="30" />
         </div>
         <div class="calc-box">
-          <label>晚餐预估（元/人）</label>
-          <input id="dinnerPer" type="number" value="150" step="10" min="0" />
+          <label>全队打车预留（元）</label>
+          <input id="taxiTotal" type="number" value="180" step="20" min="0" />
         </div>
       </div>
       <div class="kpi-strip">
         <div class="kpi">
-          <div class="k-label">团队总预算池</div>
-          <div class="k-val" id="kpiTotalPool">¥4,800</div>
+          <div class="k-label">折合全队人均上限</div>
+          <div class="k-val" id="kpiPerCap">¥83</div>
         </div>
         <div class="kpi green">
-          <div class="k-label">下午可用人均</div>
-          <div class="k-val" id="kpiAfternoonPer">¥250</div>
+          <div class="k-label">扣车费后活动总额</div>
+          <div class="k-val" id="kpiActTotal">¥820</div>
         </div>
         <div class="kpi green">
-          <div class="k-label">下午可用总额</div>
-          <div class="k-val" id="kpiAfternoonTotal">¥3,000</div>
+          <div class="k-label">扣车费后活动人均</div>
+          <div class="k-val" id="kpiActPer">¥68</div>
         </div>
       </div>
-      <div class="note-small">说明：只算实际参加人员（默认 12人 × ¥400 = ¥4,800），扣掉晚餐 ≤¥150/人，下午活动+交通可用 ¥250/人。</div>
-
-      <div class="alert-wangsi">
-        <strong>🧡 大众点评详情页实查 · 晚餐锚点「王四酒家（常熟店）」</strong>（2026-12-07 查）<br>
-        评分 <strong>3.8★（3,495 条 · 消费人均 ¥102）</strong>｜口味 3.8 / 环境 4.0 / 服务 3.8｜有包间、有大桌、免费停车、<strong>前台买单 100 元代金券 ¥95（限用 50 张，指定商品可用）</strong>。<br>
-        <strong>⚠️ 最新差评避坑</strong>：11/29 较差评吐槽“排队与圆桌安排混乱、原定圆桌被别人坐了”；11/28 一般评吐槽“上菜慢平均 20 分钟一道菜、叫花鸡口感偏真空、面馆比正餐口碑好”。<strong>务必提前电话 0512-52849777 锁死包厢房号并提前点好硬菜！</strong>
+      <div class="note-small">说明：打车按 12 人分 3–4 辆网约车两程合计约 ¥180 预留；若团队大巴可用，把“打车预留”改成 0 即可自动释放 ¥180 空间。</div>
+      <div class="dinner-note">
+        <strong>🍽️ 衔接晚餐策略</strong>：晚上江南宴菜品极硬（海鲜/大菜），下午刻意避开“高价足浴SPA/密室/剧本杀/卡丁车”（12人总价均在 ¥1,500–3,000+），精选 <strong>6 套全队总价稳压 ¥1,000 以内</strong> 的轻预算方案，兼顾保暖、社交与“腾肚子”。
       </div>
     </div>
 
     <div class="panel">
       <h2>
-        <span>🗺️ 常熟真实交互地图（OpenStreetMap · 高德坐标转 WGS84）</span>
+        <span>🗺️ 常熟真实交互地图（希尔顿 → 活动点 → 阅山轩）</span>
         <span id="mapActiveLabel" style="font-size:12px;font-weight:600;color:var(--primary)">点击任意方案高亮路线</span>
       </h2>
       <div id="map"></div>
       <div class="map-legend">
         <span><i class="dot" style="background:#0f6cbd"></i>起点：龙腾希尔顿</span>
-        <span><i class="dot" style="background:#d97706"></i>终点：王四酒家</span>
-        <span><i class="dot" style="background:#f63"></i>大众点评高分汤泉/SPA</span>
-        <span><i class="dot" style="background:#0e7a5c"></i>园林/茶馆/室内玩乐</span>
+        <span><i class="dot" style="background:#d97706"></i>终点：阅山轩（兴福片区）</span>
+        <span><i class="dot" style="background:#0e7a5c"></i>¥1,000 以内精选点位</span>
       </div>
     </div>
   </section>
 
   <div class="toolbar">
     <div class="tabs" id="filterTabs">
-      <button class="tab active" data-filter="all">全部 11 套方案</button>
-      <button class="tab" data-filter="hot">🔥 点评实查热门</button>
+      <button class="tab active" data-filter="all">全部 6 套（均 ≤ ¥1,000）</button>
       <button class="tab" data-filter="indoor">纯室内不怕冷</button>
-      <button class="tab" data-filter="outdoor">含自然/园林</button>
-      <button class="tab" data-filter="relax">轻松躺平/茶歇</button>
-      <button class="tab" data-filter="social">互动社交/竞技</button>
-    </div>
-    <div style="font-size:13px;color:var(--muted)">
-      已收藏候选：<strong id="pickedSummary" style="color:var(--primary)">暂无（点卡片右上角收藏）</strong>
+      <button class="tab" data-filter="outdoor">含园林/自然</button>
+      <button class="tab" data-filter="active">轻运动腾肚子</button>
+      <button class="tab" data-filter="chill">喝茶/打牌/躺平</button>
     </div>
   </div>
 
@@ -213,12 +196,12 @@
       <thead>
         <tr>
           <th>方案</th>
-          <th>风格标签</th>
-          <th>大众点评实查口碑</th>
+          <th>风格</th>
           <th>室内/户外</th>
-          <th>路程耗时</th>
-          <th>下午预估/人</th>
-          <th>最适合什么团队状态</th>
+          <th>12人活动费</th>
+          <th>含打车总计</th>
+          <th>vs ¥1,000</th>
+          <th>核心亮点</th>
         </tr>
       </thead>
       <tbody id="summaryBody"></tbody>
@@ -227,44 +210,19 @@
 
   <section class="cards" id="cardsGrid"></section>
 
-  <section class="panel" style="margin-bottom:20px">
-    <h2>
-      <span>📋 常熟大众点评 & 高德实查点位库（26 个真实候选）</span>
-      <input id="poiSearch" class="dir-search" type="text" placeholder="搜索店名、商圈、类型（如：茶馆/汤泉/琴湖）" />
-    </h2>
-    <div class="note-small" style="margin:0 0 10px">
-      数据来源：2026-12-07 实时读取大众点评常熟站（休闲娱乐榜、茶馆榜、按摩足疗榜、景点榜、王四酒家详情页）+ 高德地图 POI 坐标与公开评论。大众点评消费人均 ≠ 团购/包厢实价；未读完 App 全部差评的门店不宣称“无差评”。
-    </div>
-    <div class="table-wrap" style="margin-bottom:0">
-      <table>
-        <thead>
-          <tr>
-            <th>商户 / 地点</th>
-            <th>分类</th>
-            <th>商圈 / 地址</th>
-            <th>大众点评 / 地图口碑</th>
-            <th>人均 / 门票参考</th>
-            <th>定位</th>
-          </tr>
-        </thead>
-        <tbody id="poiTableBody"></tbody>
-      </table>
-    </div>
-  </section>
-
   <section class="panel">
-    <h2>✅ 出发前确认清单（未经同意不订票、不代发消息）</h2>
+    <h2>✅ 出发前确认清单</h2>
     <ul class="checklist" id="checklist">
-      <li><input type="checkbox" id="c1"><label for="c1"><strong>王四酒家锁包厢房号</strong>：结合 11/29 点评差评，务必电话 0512-52849777 确认包厢号、入座时间（17:30 或 18:00）、人数及能否用点评 ¥95代¥100 代金券。</label></li>
-      <li><input type="checkbox" id="c2"><label for="c2">确认最终实到人数（暂按 12 人）及团队大巴周四下午是否可用（若无则分 3–4 辆网约车）。</label></li>
-      <li><input type="checkbox" id="c3"><label for="c3">选定最终方案后，建议用手机大众点评 App 快速扫一眼目标门店的<strong>最新 10 条中差评 + 周四下午团购券使用限制</strong>（如是否需提前预约/限人数）。</label></li>
-      <li><input type="checkbox" id="c4"><label for="c4">若选 <strong>方案 T（富韩汤泉）</strong>：提前电话 0512-52988988 确认周四下午场门票含不含自助餐/水果饮料，以及 12 人同行是否有团购/包间棋牌。</label></li>
-      <li><input type="checkbox" id="c5"><label for="c5">若选 <strong>方案 A（尚湖）</strong>：出发前 1 天查官方小程序核实 12 月淡季票价与水上森林竹筏当日是否开放（16:10 截止）。</label></li>
+      <li><input type="checkbox" id="c1"><label for="c1">确认周四下午团队大巴是否可用（若可用可省下 ¥180 车费，方案 1/2/5 预算更宽裕）。</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">若选 <strong>方案 1（富韩汤泉）</strong>：提前用大众点评购买 24h 成人浴资券（实查 ¥59.9/人），并提醒大家场内吃喝/足浴为自费项。</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">若选 <strong>方案 2（羽毛球）</strong>：提前电话天羽羽毛球馆（19962680218）订周四 14:00–16:00 的 3 片场地，提醒带运动鞋。</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">若选 <strong>方案 3（自助棋牌）或 方案 4（茶馆）</strong>：提前 1 天电话锁定 3 间相邻包厢或茶馆 12 人座位。</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">若选 <strong>方案 5（尚湖）</strong>：提前 1 天在携程/官方小程序锁淡季线上大门票（约 ¥50/人），注意 16:00 停止入园、16:30 闭园。</label></li>
     </ul>
   </section>
 
   <div class="footer-note">
-    核查日期：2026-12-07 · 地图坐标均来自高德地图 GCJ-02 并在前端转换为 WGS84 叠加 OpenStreetMap；所有价格均标明来源口径，正式消费以出行前向商家二次确认为准。
+    更新日期：2026-12-08 · 预算按 12 人全队总费用 ≤ ¥1,000（含打车）严控核算；具体场地/团购价以预订前二次确认为准。
   </div>
 </div>
 
@@ -297,478 +255,210 @@ function gcjToWgs(lat, lng) {
 }
 
 const COORDS = {
-  hilton:    [31.639918, 120.762479],
-  wangsi:    [31.669229, 120.728851],
-  fuhan:     [31.672025, 120.753975],
-  hezi:      [31.665204, 120.770062],
-  shanghu:   [31.635698, 120.684262],
-  yanyuan:   [31.648659, 120.743128],
-  yujing:    [31.649181, 120.741067],
-  zengzhao:  [31.641833, 120.736060],
-  fangta:    [31.645460, 120.748819],
-  qinhuxili: [31.636075, 120.758425],
-  yinxiang:  [31.649231, 120.759643],
-  tianming:  [31.654095, 120.756343],
-  wanda:     [31.684596, 120.734243],
-  ti:        [31.649822, 120.753346],
-  shajiabang:[31.554585, 120.803913]
+  hilton:     [31.639918, 120.762479],
+  yueshanxuan:[31.669229, 120.728851], // 虞山林场鹤顶上/兴福寺片区
+  fuhan:      [31.672025, 120.753975],
+  tianming:   [31.654095, 120.756343],
+  wanda:      [31.684596, 120.734243],
+  zengzhao:   [31.641833, 120.736060],
+  yanyuan:    [31.648659, 120.743128],
+  fangta:     [31.645460, 120.748819],
+  shanghu:    [31.635698, 120.684262]
 };
 
 const PLANS = [
   {
-    id: 'T',
-    name: '方案 T｜富韩汤泉躺平（大众点评实查：24h浴资 ¥59.9）',
-    tag: '冬日顶流 · 汤泉汗蒸+棋牌',
-    dpStat: '4.5★ · 7,929条 · 浴资¥59.9',
-    categories: ['hot', 'indoor', 'relax'],
+    id: '1',
+    name: '方案 1｜富韩汤泉基础浴资躺平（点评实查 ¥59.9/人）',
+    tag: '纯室内最爽 · 卡线刚好',
+    categories: ['indoor', 'chill'],
     indoorType: '100% 恒温室内',
-    driveTime: '约 20–25 分钟',
-    costLow: 80,
-    costHigh: 180,
-    bestFor: '4℃–9℃ 冬天最爽！浴资仅 ¥59.9，2楼棋牌台球电竞+3楼足浴SPA',
-    routeKeys: ['hilton', 'fuhan', 'wangsi'],
+    actCalc: (n) => ({ low: Math.round(n * 59.9), high: Math.round(n * 59.9) }),
+    routeKeys: ['hilton', 'fuhan', 'yueshanxuan'],
     badges: [
-      { text: '🔥 点评团购 ¥59.9', cls: 'b-dp' },
-      { text: '年售3.1万+', cls: 'b-green' },
-      { text: '离王四仅10分钟', cls: 'b-blue' }
+      { text: '🔥 点评4.5★ · 7929条', cls: 'b-dp' },
+      { text: '实查浴资 ¥59.9', cls: 'b-green' },
+      { text: '纯室内不怕冷', cls: 'b-blue' }
     ],
     timeline: [
-      { t: '13:45', d: '希尔顿出发，打车约 12 分钟到海虞北路55号「富韩汤泉（常熟店）」（有两个大停车场）' },
-      { t: '14:00', d: '1楼泡汤搓澡 + 2楼棋牌室/台球房/电竞房/格子铺休息 + 3楼可选足浴按摩（3小时极度解压）' },
-      { t: '17:15', d: '换装集合，打车向西约 10 分钟（~3km）直达王四酒家（兴福街店）' },
-      { t: '17:30', d: '浑身暖烘烘吃晚饭，周五爬虞山满血复活' }
+      { t: '13:45', d: '希尔顿出发，打车 12 分钟到海虞北路55号「富韩汤泉（常熟店）」' },
+      { t: '14:00', d: '泡汤洗浴 + 汗蒸 + 2楼休息大厅/格子铺躺平聊天（不点场内餐食，把胃留给晚饭！）' },
+      { t: '17:15', d: '换装集合，打车向西 10 分钟直达阅山轩吃江南宴' }
     ],
     pois: [
-      '<strong>富韩汤泉（常熟店）</strong>：海虞北路55号，☎ 0512-52988988，全天营业；点评 <strong>4.5★ · 7,929条</strong>（服务4.5/环境4.6/划算4.5，洗浴好评榜第2）；实查团购 <strong>24h成人浴资 ¥59.9</strong>（原价¥89，年售3.1万+）。'
+      '<strong>富韩汤泉（常熟店）</strong>：海虞北路55号，☎ 0512-52988988，全天营业；实查点评团购 <strong>24h成人浴资 ¥59.9</strong>（原价¥89，年售3.1万+）。'
     ],
-    pros: '实查评价（昨天/4天前）：两处大停车场、三层空间大，2楼棋牌/台球/电竞/格子铺齐全、搓澡认真、小吃价格亲民；离王四极近。',
-    cons: '实查避坑（昨天/4天前）：① <strong>吃喝需另外付费</strong>（不是免费水果自助！）；② 女汤仅两个小汤池，泡汤设施不如上海大汤泉；③ 标签“淋浴设施不足(19)”。',
-    costDetail: '点评实查浴资 ¥59.9 + 场内小吃/棋牌/可选足浴 ¥20–100 + 打车 ¥15',
-    sources: [
-      { label: '大众点评常熟休闲榜（2026-12-07实查）', url: 'https://www.dianping.com/changshu/ch30' },
-      { label: '高德·富韩汤泉', url: 'https://ditu.amap.com/place/B0FFGAABHU' }
-    ]
+    pros: '4℃–9℃ 阴天最舒适；全队 12 人浴资仅 ¥719，含打车稳压 ¥900 左右；距离兴福片区极近。',
+    cons: '场内吃喝、棋牌室包间、足浴搓澡均需另付费（超出 ¥1,000 部分可由个人按需自费）；女汤仅 2 个小池。',
+    costDetail: '浴资 ¥59.9 × 人数 + 打车费（不点场内收费项）'
   },
   {
-    id: 'A',
-    name: '方案 A｜尚湖水上森林红杉竹筏 + 虞山脚点评高分茶馆',
-    tag: '自然赏景 · 经典最稳',
-    dpStat: '尚湖 4.5★(9251条) + 茶馆 4.5★',
-    categories: ['outdoor', 'relax'],
-    indoorType: '半户外 + 室内茶馆',
-    driveTime: '约 30–35 分钟',
-    costLow: 160,
-    costHigh: 195,
-    bestFor: '想看常熟代表风景、拍照出片、又不费腿',
-    routeKeys: ['hilton', 'shanghu', 'yujing', 'wangsi'],
+    id: '2',
+    name: '方案 2｜天羽羽毛球馆双打 2 小时（轻流汗腾肚子！）',
+    tag: '运动开胃 · 纯室内',
+    categories: ['indoor', 'active'],
+    indoorType: '100% 室内球馆',
+    actCalc: (n) => ({ low: 580, high: 760 }),
+    routeKeys: ['hilton', 'tianming', 'yueshanxuan'],
     badges: [
-      { text: '9251条5A口碑', cls: 'b-dp' },
-      { text: '12月红杉尾声', cls: 'b-green' },
-      { text: '需防风保暖', cls: 'b-warn' }
-    ],
-    timeline: [
-      { t: '13:45', d: '希尔顿出发，打车至尚湖风景区 1 号门（约 15–20 分钟）' },
-      { t: '14:10', d: '坐景区观光车直奔水上森林 → 乘竹筏穿红杉林（约 40 分钟）+ 栈道拍照（留体力给周五）' },
-      { t: '15:55', d: '离园前往虞山脚下点评高分茶馆（两岸书院茶书屋 / 石上三生 / 联珠茶苑）喝热茶暖身' },
-      { t: '17:30', d: '城西顺路 10 分钟直达王四酒家（兴福街店）开席' }
-    ],
-    pois: [
-      '<strong>尚湖风景区</strong>：环湖南路西端1号门；点评 <strong>4.5★ · 9,251条</strong>；12月开放 08:00–16:30（16:00停入园，水上森林16:10截止）；淡季线上大门票约 ¥50（门市¥60），若遇含竹筏/观光车低价套票务必核成人通用与预约条件。',
-      '<strong>点评实查茶馆衔接</strong>：<strong>两岸书院茶书屋</strong>（北门大街39号，4.8★ 125条，10:30–18:30，实查团购1人3h茶套餐 <strong>¥68</strong> / 3人 <strong>¥228</strong>，注：评价称“店不大”，12人需先电询）；<strong>山人茶寮</strong>（东门大街109号，4.8★ 124条，3层含包厢，实查2–3人席 <strong>¥128</strong>）。'
-    ],
-    pros: '全城西顺路不绕道；结合大众点评茶馆榜升级了下午茶落脚点，比纯逛公园更暖和舒适。',
-    cons: '4℃–9℃ 湖面有风较冷；公开差评提示景区较大全部步行较累（务必坐观光车）；竹筏 15:00 前到更稳妥。',
-    costDetail: '淡季门票参考 ¥60 + 竹筏 ¥25–30 + 观光车 ¥20 + 茶馆 ¥40–70 + 打车 ¥20',
-    sources: [
-      { label: '大众点评·常熟景点/茶馆榜', url: 'https://www.dianping.com/changshu/ch35' },
-      { label: '苏州本地宝·尚湖', url: 'https://m.suzhou.bendibao.com/jingdian/shanghufengjingqu/' }
-    ]
-  },
-  {
-    id: 'B',
-    name: '方案 B｜燕园「泠泉·燕园」园林喝茶 + 曾赵园慢游',
-    tag: '江南雅集 · 园林茶馆',
-    dpStat: '泠泉·燕园 4.5★(94条 · ¥46)',
-    categories: ['hot', 'outdoor', 'relax'],
-    indoorType: '园林 + 室内茶馆',
-    driveTime: '约 20 分钟',
-    costLow: 70,
-    costHigh: 120,
-    bestFor: '怕冷怕赶路、喜欢江南古典园林+安静喝茶聊天',
-    routeKeys: ['hilton', 'zengzhao', 'yanyuan', 'wangsi'],
-    badges: [
-      { text: '🔥 点评茶馆榜前4', cls: 'b-dp' },
-      { text: '园林内喝茶', cls: 'b-green' },
-      { text: '极低体力消耗', cls: 'b-blue' }
-    ],
-    timeline: [
-      { t: '13:45', d: '希尔顿出发，10 分钟到古城免费园林「曾赵园」悠闲逛园拍照（约 1 小时）' },
-      { t: '15:00', d: '步行/短打车到全国文保园林「燕园」，直接进点评 4.5★ 的「泠泉·燕园」或方塔园「时叶茶业」喝茶聊业务' },
-      { t: '17:20', d: '老城向北打车 10 分钟直达王四酒家吃晚饭' }
-    ],
-    pois: [
-      '<strong>泠泉·燕园</strong>：燕园内（虞景文华/辛峰巷片区），大众点评 <strong>4.5★ · 94条 · 人均 ¥46</strong>（有团购）；<strong>时叶茶业（方塔园文华堂店）</strong>亦上茶馆榜。',
-      '<strong>曾赵园</strong>：西南隅翁府前7号，门票免费，08:00–16:30。'
-    ],
-    pros: '点评茶馆榜实查出“园林里喝茶”的绝佳组合，文化氛围和拍照质感远超普通商场咖啡厅；车程极短。',
-    cons: '12 人同行需提前电话确认茶馆有无可拼大桌或包厢；整体节奏偏安静。',
-    costDetail: '曾赵园 ¥0 + 燕园/茶馆茶歇 ¥50–100 + 打车 ¥15',
-    sources: [
-      { label: '大众点评·常熟茶馆榜', url: 'https://www.dianping.com/changshu/ch30/g134' },
-      { label: '高德·燕园', url: 'https://www.amap.com/place/B02000J4B9' }
-    ]
-  },
-  {
-    id: 'E',
-    name: '方案 E｜月宫3D影院足道 / 和子足浴 / 御康灵足 SPA',
-    tag: '足浴观影 · 实查团购价',
-    dpStat: '月宫4.7★ · 和子4.7★ · 御康4.5★',
-    categories: ['hot', 'indoor', 'relax'],
-    indoorType: '100% 室内',
-    driveTime: '约 15–25 分钟',
-    costLow: 110,
-    costHigh: 250,
-    bestFor: '腰酸背痛只想躺着看巨幕电影+按肩颈足浴，实查团购透明可控',
-    routeKeys: ['hilton', 'tianming', 'hezi', 'wangsi'],
-    badges: [
-      { text: '🔥 点评4.7★实查', cls: 'b-dp' },
-      { text: '月宫SPA ¥249.9', cls: 'b-green' },
+      { text: '🍽️ 专为大餐腾肚子', cls: 'b-green' },
+      { text: '高德羽毛球榜 #1', cls: 'b-blue' },
       { text: '纯室内恒温', cls: 'b-blue' }
     ],
     timeline: [
-      { t: '13:45', d: '【可选前半场】海虞北路「天羽羽毛球馆」双打 1.5h（不打球可直接去足道观影吃小食）' },
-      { t: '15:15', d: '入店做 70–90 分钟足疗/SPA + 巨幕观影 + 免费主食小吃（3家点评实查店任选其一）' },
-      { t: '17:20', d: '回血完毕，打车 10–15 分钟直达王四酒家（兴福街店）吃晚饭' }
+      { t: '13:45', d: '希尔顿换好运动装出发，10 分钟到海虞北路12号「天羽羽毛球馆（天铭馆）」' },
+      { t: '14:00', d: '订 3 片场地轻松双打轮换 2 小时（不打球的可场边喝水聊天/加油）' },
+      { t: '16:15', d: '回希尔顿快速冲澡换衣（或直接休整），17:15 前往阅山轩开炫海鲜大餐' }
     ],
     pois: [
-      '<strong>月宫3D影院式足道（印象城3F）</strong>：点评 <strong>4.7★ · 446条</strong>，12:00–00:30；实查团购 <strong>金汤铜壶SPA足疗+20种美食+巨幕观影 ¥249.9</strong>（年售3万+）。11/28评价：新店无烟味有香薰、川厨主食好吃；<strong>避坑</strong>：无三人间、小食每人限2份。',
-      '<strong>和子足浴SPA（世茂店）</strong>：点评 <strong>4.7★ · 3,239条</strong>，10:00–01:00；实查采耳30m <strong>¥91.9</strong>、元气SPA90m <strong>¥300.9</strong>（超预算）。评价：技师专业(813)；<strong>避坑</strong>：房间偏小“脚一伸碰门”、加收服务费争议(7)。',
-      '<strong>御康灵足（琴湖江南大厦4F，近希尔顿）</strong>：点评 <strong>4.5★ · 463条</strong>，24h；实查 90m足道+汤泉+牛排 <strong>¥259.9</strong>（略超¥250预算¥9.9）。'
+      '<strong>天羽羽毛球馆（天铭馆）</strong>：海虞北路12号金陵天铭国际大酒店贵宾楼三层（高德 4.4★），☎ 19962680218。'
     ],
-    pros: '全部拿到大众点评真实团购价和近期正文评价！月宫3D影院足道（印象城新店）¥249.9 刚好卡在 ¥250 预算内且口碑很稳。',
-    cons: '12 人同时上钟务必提前 1–2 天电话锁定多人包厢与技师；月宫无三人间，需按 2 人/4 人包间拆分。',
-    costDetail: '月宫实查套餐 ¥249.9（含餐食观影）或 和子采耳/基础足浴 ¥92–180 + 打车 ¥15',
-    sources: [
-      { label: '大众点评·常熟按摩足疗榜', url: 'https://www.dianping.com/changshu/ch30/g141' },
-      { label: '高德·和子足浴世茂店', url: 'https://www.amap.com/place/B0K3HC3Y1Z' }
-    ]
+    pros: '最契合晚上大餐前“消耗热量腾肚子”；纯室内不受冷风影响；3 片场 + 3 筒球 + 水合计约 ¥600–760，含车费稳在 ¥1,000 内。',
+    cons: '需要自带运动鞋和换洗衣物；部分不爱运动的同事参与度低，建议提前确认大家意愿。',
+    costDetail: '3片场×2h(预估¥360–480) + 3筒球(¥180–240) + 水(¥40) + 打车'
   },
   {
-    id: 'C',
-    name: '方案 C｜室内卡丁车排位赛（酷漂e族 / 极客卡丁）',
-    tag: '速度竞技 · 团建PK',
-    dpStat: '印象城 / 琴湖溪里核心商圈',
-    categories: ['indoor', 'social'],
-    indoorType: '100% 室内',
-    driveTime: '约 15–20 分钟',
-    costLow: 150,
-    costHigh: 225,
-    bestFor: '工程师团队爱刷圈速排行、纯室内不受天气影响',
-    routeKeys: ['hilton', 'qinhuxili', 'yinxiang', 'wangsi'],
+    id: '3',
+    name: '方案 3｜自助棋牌室 3 间包厢（掼蛋 / 麻将 / 桌游）',
+    tag: '最省钱室内 · 社交零压力',
+    categories: ['indoor', 'chill'],
+    indoorType: '100% 室内包厢',
+    actCalc: (n) => ({ low: 360, high: 500 }),
+    routeKeys: ['hilton', 'wanda', 'yueshanxuan'],
     badges: [
-      { text: '纯室内', cls: 'b-blue' },
-      { text: '圈速PK氛围好', cls: 'b-green' },
-      { text: '距希尔顿极近', cls: 'b-green' }
-    ],
-    timeline: [
-      { t: '13:45', d: '希尔顿出发 → 印象城「酷漂e族卡丁车」或酒店旁「琴湖溪里 2F 极客卡丁」' },
-      { t: '14:05', d: '12 人分两组刷 2–3 轮电动卡丁车计时赛（每轮约 8 分钟），决出团队最快圈速' },
-      { t: '15:45', d: '在商圈咖啡厅复盘聊天、自由小憩' },
-      { t: '17:20', d: '打车 12 分钟前往王四酒家（兴福街店）吃晚饭' }
-    ],
-    pois: [
-      '<strong>酷漂e族卡丁车（印象城店）</strong>：海虞南路88号印象城内，工作日 13:00–22:00。',
-      '<strong>极客卡丁赛车运动馆</strong>：琴湖路58号琴湖溪里花园城2F（紧邻希尔顿）。'
-    ],
-    pros: '距离酒店最近、100% 室内、不伤腿；刷圈速天然有团建竞技感。',
-    cons: '极客卡丁赛道偏入门；酷漂多轮团购价与是否包场需提前电话或点评 App 核实。',
-    costDetail: '卡丁车 2–3 轮预估 ¥100–160 + 咖啡 ¥35–50 + 打车 ¥15',
-    sources: [
-      { label: '新浪·酷漂e族印象城店', url: 'https://auto.sina.cn/2026-07-28/detail-inikivui0431363.d.html?vt=4' },
-      { label: '高德·印象城常熟店', url: 'https://www.amap.com/place/B02000J395' }
-    ]
-  },
-  {
-    id: 'DIY',
-    name: '方案 DIY｜非遗陶艺手作体验（山有木手作 · 点评DIY榜#1）',
-    tag: '手作体验 · 伴手礼',
-    dpStat: '4.7★ · 250条 · 陶艺¥108',
-    categories: ['hot', 'indoor', 'relax'],
-    indoorType: '100% 室内',
-    driveTime: '约 15–20 分钟',
-    costLow: 110,
-    costHigh: 150,
-    bestFor: '想安静动手做件专属陶艺/漆扇/香囊、距离希尔顿极近',
-    routeKeys: ['hilton', 'qinhuxili', 'wangsi'],
-    badges: [
-      { text: '🔥 点评DIY榜 #1', cls: 'b-dp' },
-      { text: '实查团购 ¥108', cls: 'b-green' },
-      { text: '琴湖片区近酒店', cls: 'b-blue' }
-    ],
-    timeline: [
-      { t: '13:45', d: '希尔顿出发，5–10 分钟到琴川街道明日星洲「山有木手作」' },
-      { t: '14:00', d: '陶艺拉坯 + 手捏 + 彩绘（约 2–2.5 小时），也可自选漆扇、香囊或石膏娃娃' },
-      { t: '16:30', d: '结束前往兴福片区茶室稍坐或直接前往王四酒家' },
-      { t: '17:30', d: '王四酒家（兴福街店）开席' }
-    ],
-    pois: [
-      '<strong>山有木手作·陶艺·非遗·团建DIY</strong>：琴川街道明日星洲25幢108号（琴湖片区），点评 <strong>4.7★ · 250条</strong>，12:00起营业；实查团购 <strong>单人陶艺拉坯+捏塑+彩绘 ¥108</strong> / 石膏娃娃 ¥48。'
-    ],
-    pros: '大众点评 DIY 榜第 1、离希尔顿极近、团购价实惠、女生和文艺同学接受度高。',
-    cons: '实查评价避坑（昨天/10月）：① <strong>陶瓷成品需烧制 1–2 周后才能取/寄</strong>（不能当天带走）；② 门口不好停车；③ 12 人需提前约好老师。',
-    costDetail: '点评实查陶艺团购 ¥108 + 饮品 ¥20 + 打车 ¥15',
-    sources: [
-      { label: '大众点评·山有木手作详情页（2026-12-07实查）', url: 'https://www.dianping.com/shop/iXtFQY0T3juS8o7Z' }
-    ]
-  },
-  {
-    id: 'HP',
-    name: '方案 轰趴｜12人轰趴馆独享包场（麻将/掼蛋/KTV/台球）',
-    tag: '私密包场 · 自由玩',
-    dpStat: '高德 4.0–4.1★ 市区轰趴',
-    categories: ['indoor', 'social', 'relax'],
-    indoorType: '100% 室内私密',
-    driveTime: '约 20 分钟',
-    costLow: 110,
-    costHigh: 180,
-    bestFor: '12人想关起门来各玩各的（掼蛋/麻将/KTV/台球/主机游戏），完全不尬场',
-    routeKeys: ['hilton', 'ti', 'wangsi'],
-    badges: [
-      { text: '12人刚好包场', cls: 'b-green' },
-      { text: '雨天首选', cls: 'b-blue' },
+      { text: '💰 全队仅 ¥550–680', cls: 'b-green' },
+      { text: '12人正好3桌', cls: 'b-blue' },
       { text: '零体力消耗', cls: 'b-green' }
     ],
     timeline: [
-      { t: '13:45', d: '希尔顿出发，10–15 分钟到达市区轰趴馆' },
-      { t: '14:00', d: '包场独享 3–3.5 小时：打牌组开 2 桌掼蛋/麻将，娱乐组唱 K / 打台球 / 玩 Switch' },
-      { t: '17:15', d: '整队打车 10–15 分钟直奔王四酒家（兴福街店）吃晚饭' }
+      { t: '13:45', d: '希尔顿出发，10–15 分钟到万达「久雀自助棋牌茶室」或琴湖周边自助棋牌' },
+      { t: '14:00', d: '开 3 间相邻 4 人包厢（3.5–4小时）：掼蛋 / 麻将 / 自带桌游自由组局，配零食饮料' },
+      { t: '17:20', d: '结束整队，万达向南打车 10 分钟直达阅山轩吃晚饭' }
     ],
     pois: [
-      '<strong>梦歌轰趴馆</strong>：常熟市支川路103号（高德 4.1★）；<strong>雅歌娱乐商务轰趴馆</strong>：环城南路3号（高德 4.0★）；<strong>爱尚轰趴馆</strong>：闽江东路9号星光天地F5（高德 3.6★）。'
+      '<strong>久雀自助棋牌茶室（常熟万达广场店）</strong>：南海路7号13幢220（高德 4.4★，距兴福片区仅 ~2km）。'
     ],
-    pros: '全员在同一屋檐下又可按兴趣自由分组，社交压力最小、3.5h 刚好无缝衔接晚饭。',
-    cons: '高德轰趴馆环境质感参差，周四下午包场价与设备状态需提前电话或在点评 App 看最新实拍核实。',
-    costDetail: '下午包场分摊预估 ¥80–130 + 零食饮料 ¥30 + 打车 ¥15',
-    sources: [
-      { label: '高德·常熟轰趴馆榜', url: 'https://ranks.amap.com/ranking/%E8%BD%B0%E8%B6%B4%E9%A6%86/%E5%B8%B8%E7%86%9F%E5%B8%82/%E5%AD%A6%E7%94%9F' }
-    ]
+    pros: '预算最宽裕（3 间 4h 包厢约 ¥210–300 + 饮料零食 ¥150–200），恒温室内不吹风、周五爬虞山完全不费腿。',
+    cons: '需提前 1 天在美团/小程序订 3 间相邻包厢；不打牌的同学建议带一副桌游/狼人杀卡牌。',
+    costDetail: '3间包厢×4h(预估¥210–300) + 零食饮料(¥150–200) + 打车'
   },
   {
-    id: 'JBS',
-    name: '方案 剧本杀｜双桌沉浸推理专场（12人分 2 桌 6 人本）',
-    tag: '烧脑社交 · 3.5h正好',
-    dpStat: '万达 / 泰安街在营门店',
-    categories: ['indoor', 'social'],
-    indoorType: '100% 室内',
-    driveTime: '约 20 分钟',
-    costLow: 100,
-    costHigh: 160,
-    bestFor: '爱推理/欢乐机制本的团队，3.5 小时正好卡在 17:30 吃晚饭',
-    routeKeys: ['hilton', 'wanda', 'wangsi'],
+    id: '4',
+    name: '方案 4｜免费古城双园（曾赵园/燕园）+ 点评高分茶馆',
+    tag: '江南雅集 · 喝茶暖身',
+    categories: ['outdoor', 'chill'],
+    indoorType: '轻户外 1h + 室内茶馆 2h',
+    actCalc: (n) => ({ low: Math.ceil(n / 3) * 128, high: n * 48 }),
+    routeKeys: ['hilton', 'zengzhao', 'yanyuan', 'yueshanxuan'],
     badges: [
-      { text: '2桌6人完美成局', cls: 'b-green' },
-      { text: '时长刚好3.5h', cls: 'b-blue' },
-      { text: '万达近王四', cls: 'b-blue' }
+      { text: '🔥 点评茶馆4.8★实查', cls: 'b-dp' },
+      { text: '园林零门票', cls: 'b-green' },
+      { text: '全队约 ¥700–760', cls: 'b-green' }
     ],
     timeline: [
-      { t: '13:45', d: '希尔顿出发 → 万达广场「稀里糊图」或市区泰安街「T·I推理空间」' },
-      { t: '14:00', d: '12 人分成 2 桌 6 人欢乐/阵营/推理本（务必选 3–3.5h 短本，避免拖堂）' },
-      { t: '17:20', d: '复盘结束，万达打车向南约 10 分钟直达王四酒家（兴福街店）' }
+      { t: '13:45', d: '希尔顿出发，10 分钟到古城免费园林「曾赵园」悠闲逛园拍合照（约 1 小时）' },
+      { t: '15:00', d: '转场至「山人茶寮」（3层含包厢，实查2–3人席 ¥128）或「泠泉·燕园」（点评人均 ¥46）喝热茶聊业务' },
+      { t: '17:20', d: '老城向北打车 10 分钟直达阅山轩吃晚饭' }
     ],
     pois: [
-      '<strong>稀里糊图剧本杀</strong>：万达广场金福街二楼11幢220-221，☎ 18706237002（离王四酒家仅 ~2km）。',
-      '<strong>T·I推理空间·剧本杀（常熟店）</strong>：常熟市泰安街142号（市区老城近）。'
+      '<strong>曾赵园</strong>：环城西路九万圩26号，<strong>门票免费</strong>（08:00–16:30）。',
+      '<strong>山人茶寮</strong>：东门大街109号，点评 <strong>4.8★ · 124条</strong>，实查团购 2–3人席 <strong>¥128</strong>（4席合计 ¥512）；备选 <strong>泠泉·燕园</strong>（4.5★ · 人均¥46）。'
     ],
-    pros: '12 人刚好拆成 2 个黄金 6 人局；破冰和互动极强；饭桌上还能继续复盘聊剧情。',
-    cons: '需提前 1–2 天电话锁定周四下午 2 名 DM 与合适时长剧本；不爱看本子的同学可能会累。',
-    costDetail: '单人剧本杀预估 ¥80–130 + 饮品 ¥15 + 打车 ¥15',
-    sources: [
-      { label: '高德·稀里糊图剧本杀', url: 'https://www.amap.com/place/B0HGVAONL6' },
-      { label: '高德·T·I推理空间', url: 'https://www.amap.com/place/B0LAP5KDV8' }
-    ]
+    pros: '既逛了江南园林又在暖和茶室喝了热茶，文化质感高；喝茶清口正好迎接晚上大餐；全队总价稳在 ¥750 左右。',
+    cons: '12 人同行务必提前电话确认山人茶寮/泠泉·燕园周四下午是否能接大组或安排包厢。',
+    costDetail: '园林 ¥0 + 茶席 ¥512–576（12人）+ 打车'
   },
   {
-    id: 'MS',
-    name: '方案 密室｜实景密室逃脱组队闯关（12人分 2 队）',
-    tag: '团队协作 · 刺激解谜',
-    dpStat: '高德白领榜 3.9–4.2★',
-    categories: ['indoor', 'social'],
-    indoorType: '100% 室内',
-    driveTime: '约 20 分钟',
-    costLow: 120,
-    costHigh: 210,
-    bestFor: '喜欢机关解谜、团队协作配合、节奏比剧本杀更紧凑的队伍',
-    routeKeys: ['hilton', 'fangta', 'wanda', 'wangsi'],
+    id: '5',
+    name: '方案 5｜尚湖水上森林徒步赏红杉（仅买淡季线上大门票）',
+    tag: '5A赏景 · 慢走腾肚子',
+    categories: ['outdoor', 'active'],
+    indoorType: '全户外景区',
+    actCalc: (n) => ({ low: n * 50, high: n * 60 }),
+    routeKeys: ['hilton', 'shanghu', 'yueshanxuan'],
     badges: [
-      { text: '团队协作拉满', cls: 'b-green' },
-      { text: '可选非恐怖主题', cls: 'b-blue' },
-      { text: '需提前约场次', cls: 'b-warn' }
+      { text: '9251条5A口碑', cls: 'b-dp' },
+      { text: '线上票约 ¥50/人', cls: 'b-green' },
+      { text: '注意16:30闭园', cls: 'b-warn' }
     ],
     timeline: [
-      { t: '13:45', d: '希尔顿出发 → 方塔东街「无间密室」或万达金街「魔异密室逃脱」' },
-      { t: '14:10', d: '12 人分 2 队（每队 6 人）挑战实景主题（1 场约 60–90 分钟，可连刷 1 场或换主题再刷 1 场）' },
-      { t: '16:15', d: '结束后在方塔街 / 万达广场喝奶茶咖啡复盘吐槽，轻松等饭点' },
-      { t: '17:20', d: '打车 10 分钟抵达王四酒家（兴福街店）开吃' }
+      { t: '13:45', d: '希尔顿准时出发，打车 15–20 分钟到尚湖风景区 1 号门' },
+      { t: '14:10', d: '入园沿月堤栈道漫步赏水上红杉林（步行约 2 小时，既省车船费又给晚饭腾肚子）' },
+      { t: '16:20', d: '离园向北打车 12 分钟到阅山轩，在酒店庭院喝口热茶歇脚等开席' }
     ],
     pois: [
-      '<strong>无间密室（方塔步行街店）</strong>：方塔东街2号楼致青春时尚广场4楼（高德白领榜 4.2★）。',
-      '<strong>魔异密室逃脱（常熟万达店）</strong>：万达广场金街22幢227（9号门出口对面，高德白领榜 3.9★，距王四仅 ~2km）。'
+      '<strong>尚湖风景区</strong>：环湖南路西端1号门；12月淡季开放 <strong>08:00–16:30（16:00停止入园）</strong>；携程/同程淡季线上票约 ¥50（门市 ¥60）。'
     ],
-    pros: '比剧本杀节奏更快、代入感强，团队解谜配合天然适合工程师群体；单场时间灵活。',
-    cons: '务必提前确认有哪些<strong>非恐怖/微恐机械主题</strong>（照顾怕黑怕吓的同事）及周四下午场是否开放与团购价。',
-    costDetail: '密室 1–2 场预估 ¥90–170 + 奶茶咖啡 ¥20 + 打车 ¥15',
-    sources: [
-      { label: '高德·苏州/常熟密室白领榜', url: 'https://ranks.amap.com/ranking/%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%B1/%E8%8B%8F%E5%B7%9E%E5%B8%82/%E7%99%BD%E9%A2%86' }
-    ]
+    pros: '12 月初水上红杉收尾期景色极美；仅买大门票全队约 ¥600–720，含打车可卡在 ¥1,000 内（若刷到 ¥50 含车船特惠票则体验翻倍）。',
+    cons: '4℃–9℃ 湖面有风较冷；不坐观光车步行量较大，需兼顾周五爬虞山体力。',
+    costDetail: '淡季门票 ¥50–60 × 人数 + 打车（不含自费竹筏/观光车）'
   },
   {
-    id: 'PY',
-    name: '方案 攀岩｜室内抱石 / 攀岩体验（引力攀岩 / 天虹岩舞空间）',
-    tag: '硬核运动 · 抱石解谜',
-    dpStat: '常熟本地室内攀岩（实价待核）',
-    categories: ['indoor', 'social'],
-    indoorType: '100% 室内',
-    driveTime: '约 20 分钟',
-    costLow: 80,
-    costHigh: 150,
-    bestFor: '工程师爱“用身体解路线题”、纯室内流汗互动、不爱坐着打牌的队伍',
-    routeKeys: ['hilton', 'fuhan', 'wangsi'],
+    id: '6',
+    name: '方案 6｜古城免费三园 Citywalk + 全员热咖啡/奶茶',
+    tag: '极致省钱 · 自由散步',
+    categories: ['outdoor', 'active'],
+    indoorType: '户外漫步 + 咖啡小坐',
+    actCalc: (n) => ({ low: n * 25, high: n * 32 }),
+    routeKeys: ['hilton', 'zengzhao', 'yanyuan', 'fangta', 'yueshanxuan'],
     badges: [
-      { text: '纯室内运动', cls: 'b-blue' },
-      { text: '团队刷线氛围好', cls: 'b-green' },
-      { text: '营业/价格待App核实', cls: 'b-warn' }
+      { text: '💰 全队仅 ¥480–560', cls: 'b-green' },
+      { text: '全程零门票', cls: 'b-green' },
+      { text: '《北上》取景地', cls: 'b-blue' }
     ],
     timeline: [
-      { t: '13:45', d: '希尔顿出发，打车约 12–15 分钟到常熟室内攀岩馆（天虹商圈/市区）' },
-      { t: '14:05', d: '新手热身 + 租攀岩鞋/镁粉 + 抱石/顶绳自由刷线（2 小时刚好手臂力竭、不伤膝盖留力给周五爬山）' },
-      { t: '16:15', d: '周边咖啡厅休息补水或顺路去天虹/印象城稍作放松' },
-      { t: '17:30', d: '打车 10 分钟抵达王四酒家（兴福街店）大口吃肉补充蛋白质' }
+      { t: '13:45', d: '希尔顿出发 → 曾赵园（免费）→ 步行逛燕园/河东街（《北上》取景地）→ 方塔园（免费，800年古银杏）' },
+      { t: '15:45', d: '老城找家咖啡/奶茶店每人一杯热饮歇脚聊天' },
+      { t: '17:15', d: '打车 10 分钟直奔阅山轩开炫晚饭' }
     ],
     pois: [
-      '<strong>引力攀岩（常熟室内抱石馆）</strong>：常熟本地室内抱石攀岩馆（2025年底开业线索，具体地址、周四下午营业时间与次卡/租鞋价待在大众点评 App 核实）。',
-      '<strong>常熟岩舞空间攀岩馆（天虹店）</strong>：海虞北路33号天虹购物中心1F服务台旁（距王四仅 ~3km，需核实当期是否在营及成人墙比例）。注：虞山户外野抱因周五已安排虞山故不建议。'
+      '<strong>曾赵园 / 燕园 / 方塔园</strong>：均在常熟老城核心区，步行串联零门票（仅方塔登塔自选 ¥5）。'
     ],
-    pros: '室内抱石天然契合工程师“解谜+互助加油”气质；主要练上肢与核心，2 小时畅爬后吃王四酒家极爽。',
-    cons: '常熟室内攀岩馆选择比苏州市区少，<strong>务必先在点评/美团 App 核实当日是否正常营业、成人抱石面积及 12 人同时租鞋库存</strong>；对纯新手小臂消耗较大。',
-    costDetail: '单次门票+租岩鞋/镁粉预估 ¥70–130（待向岩馆确认）+ 饮品打车 ¥20',
-    sources: [
-      { label: '常熟室内攀岩线索（引力攀岩/岩舞空间）', url: 'https://www.douyin.com/search/%E5%B8%B8%E7%86%9F%E5%93%AA%E9%87%8C%E8%83%BD%E6%94%80%E5%B2%A9' },
-      { label: '岩舞空间天虹店地址参考', url: 'http://tbuz.com.cn/poi/info/18138838' }
-    ]
-  },
-  {
-    id: 'F',
-    name: '方案 F｜沙家浜湿地芦苇荡摇橹船（较远备选）',
-    tag: '湿地人文 · 车程最远',
-    dpStat: '4.5★ · 9,758条（常熟景点第1）',
-    categories: ['outdoor'],
-    indoorType: '全户外湿地',
-    driveTime: '约 70–80 分钟（往返）',
-    costLow: 170,
-    costHigh: 190,
-    bestFor: '团队明确想打卡常熟最知名 5A 景点、不介意往返坐车',
-    routeKeys: ['hilton', 'shajiabang', 'wangsi'],
-    badges: [
-      { text: '9758条口碑', cls: 'b-dp' },
-      { text: '往返车程偏长', cls: 'b-red' },
-      { text: '16:30闭园', cls: 'b-warn' }
-    ],
-    timeline: [
-      { t: '13:45', d: '希尔顿准时出发，往东南开约 35 分钟至沙家浜风景区' },
-      { t: '14:20', d: '入园乘手摇船穿芦苇荡 + 逛横泾老街（冬季 16:00 停入园，16:30 闭园）' },
-      { t: '16:30', d: '准时离园往城北开 35–40 分钟，17:15–17:30 抵王四酒家' }
-    ],
-    pois: [
-      '<strong>沙家浜风景区</strong>：沙家浜镇芦苇荡路188号，☎ 0512-52500000；大众点评 <strong>4.5★ · 9,758条</strong>；淡季开放 08:30–16:30。'
-    ],
-    pros: '常熟点评数最高的 5A 景区；晚餐 17:30–18:00 后时间刚好能跑通。',
-    cons: '在最东南角、与王四酒家一南一北，往返车程超 1 小时；4℃–9℃ 湿地湖面风冷，不如方案 T/A 舒适。',
-    costDetail: '淡季门票参考 ¥70–80 + 手摇船 ¥40 + 观光车 ¥25 + 打车 ¥40',
-    sources: [
-      { label: '大众点评·常熟景点榜', url: 'https://www.dianping.com/changshu/ch35' },
-      { label: '高德·沙家浜风景区', url: 'https://www.amap.com/place/B020007AML' }
-    ]
+    pros: '全队总开销不到 ¥550，压力最小、自由度最高，边走边聊刚好消化午餐、迎接晚宴。',
+    cons: '户外停留时间较长，4℃–9℃ 需穿够保暖外套；如遇小雨建议直接切方案 1 或方案 3。',
+    costDetail: '门票 ¥0 + 热饮咖啡 ¥25–32 × 人数 + 打车'
   }
-];
-
-const POI_DIRECTORY = [
-  { name:'常熟龙腾希尔顿酒店', cat:'锚点·起点', area:'琴川街道富春江西路88号', rating:'高德 4.8★（五星酒店·12F大堂吧）', price:'已入住', coordKey:'hilton', color:'#0f6cbd' },
-  { name:'王四酒家·始创于清光绪十三年', cat:'锚点·晚餐', area:'虞山北路兴福街358号', rating:'点评 3.8★ · 3495条（11/29有排桌差评）', price:'消费人均 ¥102 / ¥95代¥100券', coordKey:'wangsi', color:'#d97706' },
-  { name:'富韩汤泉(常熟店)', cat:'汤泉洗浴', area:'海虞北路55号（天虹购物中心）', rating:'点评 4.5★ · 7925条（休闲榜#1）', price:'点评人均 ¥107（有团购）', coordKey:'fuhan', color:'#f63' },
-  { name:'和子足浴SPA会馆(常熟世茂店)', cat:'足浴SPA', area:'世茂世纪中心创富世纪6幢301', rating:'点评 4.5★ · 3220条', price:'点评人均 ¥174', coordKey:'hezi', color:'#f63' },
-  { name:'云尚悦享足道SPA', cat:'足浴SPA', area:'虞景文华商圈', rating:'点评 4.5★ · 2400条', price:'点评人均 ¥172', coordKey:'yujing', color:'#f63' },
-  { name:'澜珊汇·头等舱(东南店)', cat:'足浴SPA', area:'常熟市东南', rating:'点评 4.5★ · 681条', price:'点评人均 ¥201', coordKey:null },
-  { name:'月宫3D影院式足道(常熟印象城店)', cat:'足浴观影', area:'海虞南路88号印象城', rating:'点评 4.5★ · 445条（免费小吃/观影）', price:'点评人均 ¥105', coordKey:'yinxiang', color:'#f63' },
-  { name:'幻影时代汇·足道汤泉SPA·自助餐', cat:'汤泉自助', area:'世茂·星光天地', rating:'点评 4.5★ · 202条', price:'点评人均 ¥237', coordKey:'hezi', color:'#f63' },
-  { name:'御康灵足·汤泉足道馆(琴湖溪里店)', cat:'汤泉足道', area:'琴湖路58号琴湖溪里（希尔顿旁）', rating:'点评常熟休闲榜上榜', price:'待查团购', coordKey:'qinhuxili', color:'#f63' },
-  { name:'憩泰SPA·泰疗按摩(常熟琴湖店)', cat:'泰式SPA', area:'琴湖商圈（希尔顿旁）', rating:'点评常熟休闲榜上榜', price:'待查团购', coordKey:'qinhuxili', color:'#f63' },
-  { name:'新越汇·头等舱·足道·SPA·汤泉(尚湖店)', cat:'汤泉SPA', area:'尚湖片区', rating:'点评常熟按摩榜上榜', price:'待查团购', coordKey:'shanghu', color:'#f63' },
-  { name:'苏虞足迹汤泉自助餐·轻奢SPA', cat:'汤泉自助', area:'常熟旗舰店', rating:'点评常熟按摩榜上榜', price:'待查团购', coordKey:null },
-  { name:'山人茶寮', cat:'茶馆围炉', area:'常熟市', rating:'点评 4.5★ · 122条（茶馆榜#1）', price:'点评人均 ¥47（有团购）', coordKey:null },
-  { name:'两岸书院茶书屋(虞山公园店)', cat:'茶馆书屋', area:'虞景文华/虞山公园', rating:'点评 4.5★ · 124条', price:'点评人均 ¥69（有团购）', coordKey:'yujing', color:'#0e7a5c' },
-  { name:'石上三生', cat:'茶馆', area:'虞山公园片区', rating:'点评 5.0★ · 88条', price:'点评人均 ¥37', coordKey:null },
-  { name:'泠泉·燕园', cat:'园林茶馆', area:'燕园内（虞景文华/辛峰巷）', rating:'点评 4.5★ · 94条', price:'点评人均 ¥46（有团购）', coordKey:'yanyuan', color:'#0e7a5c' },
-  { name:'半山听雨', cat:'茶馆', area:'常熟市', rating:'点评 4.5★ · 87条', price:'点评人均 ¥164（有团购）', coordKey:null },
-  { name:'时叶茶业(方塔园文华堂店)', cat:'园林茶馆', area:'环城东路28号方塔园', rating:'点评茶馆榜上榜', price:'待核实', coordKey:'fangta', color:'#0e7a5c' },
-  { name:'联珠茶苑', cat:'山脚茶苑', area:'兴福管理区姜家湾21号', rating:'在营老牌茶苑（设包间/大厅）', price:'参考人均 ¥46', coordKey:null },
-  { name:'尚湖风景区（水上森林）', cat:'5A景点', area:'环湖南路西端1号门', rating:'点评 4.5★ · 9251条', price:'淡季参考 ¥60 + 竹筏 ¥25–30', coordKey:'shanghu', color:'#0e7a5c' },
-  { name:'沙家浜风景区', cat:'5A景点', area:'沙家浜镇芦苇荡路188号', rating:'点评 4.5★ · 9758条（景点榜#1）', price:'淡季参考 ¥70–80 + 摇橹船 ¥40', coordKey:'shajiabang', color:'#0e7a5c' },
-  { name:'赵园·曾园（曾赵园）', cat:'古典园林', area:'西南隅翁府前7号', rating:'高德 3.5★ / 清静双园', price:'门票免费（08:00–16:30）', coordKey:'zengzhao', color:'#0e7a5c' },
-  { name:'山有木手作·陶艺·非遗·团建DIY', cat:'非遗手作', area:'常熟市', rating:'点评常熟休闲榜上榜', price:'待查团购', coordKey:null },
-  { name:'酷漂e族卡丁车(印象城店) / 极客卡丁', cat:'室内卡丁车', area:'印象城 / 琴湖溪里2F', rating:'室内电动卡丁车', price:'2–3轮预估 ¥100–160', coordKey:'yinxiang', color:'#0e7a5c' },
-  { name:'天羽羽毛球馆(天铭馆)', cat:'室内运动', area:'海虞北路12号天铭大酒店3F', rating:'高德 4.4★（羽毛球榜#1）', price:'场地分摊约 ¥30–45/人', coordKey:'tianming', color:'#0e7a5c' },
-  { name:'稀里糊图剧本杀 / T·I推理空间', cat:'剧本杀', area:'万达金福街2F / 泰安街142号', rating:'高德在营门店（可开2桌6人本）', price:'预估 ¥80–130/人', coordKey:'wanda', color:'#0e7a5c' },
-  { name:'无间密室(方塔步行街店) / 魔异密室(万达店)', cat:'密室逃脱', area:'方塔东街致青春4F / 万达金街22幢', rating:'高德白领榜 4.2★ / 3.9★', price:'预估 ¥90–170/人', coordKey:'fangta', color:'#0e7a5c' },
-  { name:'梦歌轰趴馆 / 雅歌娱乐商务轰趴馆', cat:'轰趴馆', area:'支川路103号 / 环城南路3号', rating:'高德榜单 4.1★ / 4.0★', price:'包场分摊预估 ¥80–130/人', coordKey:'ti', color:'#0e7a5c' },
-  { name:'引力攀岩 / 岩舞空间攀岩馆(天虹店)', cat:'室内攀岩', area:'海虞北路33号天虹1F / 常熟市区', rating:'常熟本地室内攀岩（当期营业待App核实）', price:'门票+租鞋预估 ¥70–130/人', coordKey:'fuhan', color:'#0e7a5c' }
 ];
 
 let map, routeLayer, markers = {};
 function initMap() {
-  const center = gcjToWgs(31.652, 120.742);
+  const center = gcjToWgs(31.654, 120.740);
   map = L.map('map').setView(center, 12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(map);
-
-  const uniqueKeys = new Set();
-  POI_DIRECTORY.forEach(p => {
-    if (!p.coordKey || uniqueKeys.has(p.coordKey)) return;
-    uniqueKeys.add(p.coordKey);
-    const [lat, lng] = gcjToWgs(COORDS[p.coordKey][0], COORDS[p.coordKey][1]);
-    const isAnchor = p.coordKey === 'hilton' || p.coordKey === 'wangsi';
-    const m = L.circleMarker([lat, lng], {
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  const labels = {
+    hilton: ['起点：常熟龙腾希尔顿酒店', '#0f6cbd'],
+    yueshanxuan: ['终点：阅山轩（兴福片区）', '#d97706'],
+    fuhan: ['富韩汤泉(常熟店) · 浴资¥59.9', '#0e7a5c'],
+    tianming: ['天羽羽毛球馆(天铭馆)', '#0e7a5c'],
+    wanda: ['久雀自助棋牌茶室(万达店)', '#0e7a5c'],
+    zengzhao: ['曾赵园(免费)', '#0e7a5c'],
+    yanyuan: ['燕园 / 泠泉·燕园', '#0e7a5c'],
+    fangta: ['方塔园(免费)', '#0e7a5c'],
+    shanghu: ['尚湖风景区(1号门)', '#0e7a5c']
+  };
+  Object.keys(labels).forEach(k => {
+    const [lat, lng] = gcjToWgs(COORDS[k][0], COORDS[k][1]);
+    const isAnchor = k === 'hilton' || k === 'yueshanxuan';
+    markers[k] = L.circleMarker([lat, lng], {
       radius: isAnchor ? 9 : 7,
-      fillColor: p.color || '#0e7a5c',
-      color: '#ffffff',
-      weight: 2,
-      fillOpacity: 0.92
-    }).addTo(map);
-    m.bindPopup(`<strong>${p.name}</strong><br>${p.cat} · ${p.area}<br>${p.rating}<br>参考：${p.price}`);
-    markers[p.coordKey] = m;
+      fillColor: labels[k][1], color: '#fff', weight: 2, fillOpacity: 0.92
+    }).addTo(map).bindPopup(`<strong>${labels[k][0]}</strong>`);
   });
 }
 
 let currentFilter = 'all';
-let activePlanId = 'T';
-const pickedSet = new Set();
+let activePlanId = '1';
 
 function getBudget() {
-  const budgetPer = Math.max(0, Number(document.getElementById('budgetPer').value) || 0);
+  const teamCap = Math.max(0, Number(document.getElementById('teamCap').value) || 0);
   const headcount = Math.max(1, Number(document.getElementById('headcount').value) || 12);
-  const dinnerPer = Math.max(0, Number(document.getElementById('dinnerPer').value) || 0);
-  const totalPool = budgetPer * headcount;
-  const afternoonPer = Math.max(0, budgetPer - dinnerPer);
-  const afternoonTotal = afternoonPer * headcount;
-  return { budgetPer, totalPool, headcount, dinnerPer, afternoonPer, afternoonTotal };
-}
-
-function updateKPIs() {
-  const b = getBudget();
-  document.getElementById('kpiTotalPool').textContent = `¥${b.totalPool.toLocaleString()}`;
-  document.getElementById('kpiAfternoonPer').textContent = `¥${b.afternoonPer}`;
-  document.getElementById('kpiAfternoonTotal').textContent = `¥${b.afternoonTotal.toLocaleString()}`;
+  const taxiTotal = Math.max(0, Number(document.getElementById('taxiTotal').value) || 0);
+  const actTotal = Math.max(0, teamCap - taxiTotal);
+  return {
+    teamCap, headcount, taxiTotal, actTotal,
+    perCap: Math.floor(teamCap / headcount),
+    actPer: Math.floor(actTotal / headcount)
+  };
 }
 
 function highlightMap(planId) {
@@ -777,57 +467,56 @@ function highlightMap(planId) {
   if (!p) return;
   if (routeLayer) map.removeLayer(routeLayer);
   const latlngs = p.routeKeys.map(k => gcjToWgs(COORDS[k][0], COORDS[k][1]));
-  routeLayer = L.polyline(latlngs, {
-    color: p.id === 'F' ? '#b45309' : '#0f6cbd',
-    weight: 4,
-    dashArray: '8 6',
-    opacity: 0.9
-  }).addTo(map);
+  routeLayer = L.polyline(latlngs, { color: '#0f6cbd', weight: 4, dashArray: '8 6', opacity: 0.9 }).addTo(map);
   map.fitBounds(routeLayer.getBounds().pad(0.22));
-  document.getElementById('mapActiveLabel').textContent = `当前路线：方案 ${p.id} · ${p.driveTime}`;
+  document.getElementById('mapActiveLabel').textContent = `当前路线：方案 ${p.id}`;
   document.querySelectorAll('.card').forEach(c => c.classList.toggle('active-card', c.dataset.id === planId));
   document.querySelectorAll('#summaryBody tr').forEach(r => r.classList.toggle('selected-row', r.dataset.id === planId));
 }
 
-function updatePickedSummary() {
-  const el = document.getElementById('pickedSummary');
-  el.textContent = pickedSet.size === 0
-    ? '暂无（点卡片右上角收藏）'
-    : Array.from(pickedSet).sort().map(id => `方案 ${id}`).join('、');
-}
-
-function renderPlans() {
-  updateKPIs();
+function render() {
   const b = getBudget();
+  document.getElementById('kpiPerCap').textContent = `¥${b.perCap}`;
+  document.getElementById('kpiActTotal').textContent = `¥${b.actTotal}`;
+  document.getElementById('kpiActPer').textContent = `¥${b.actPer}`;
+
   const filtered = currentFilter === 'all' ? PLANS : PLANS.filter(p => p.categories.includes(currentFilter));
 
   const tbody = document.getElementById('summaryBody');
-  tbody.innerHTML = filtered.map(p => `
-    <tr class="clickable ${p.id === activePlanId ? 'selected-row' : ''}" data-id="${p.id}">
-      <td><strong>方案 ${p.id}</strong></td>
-      <td>${p.tag}</td>
-      <td><span class="dp-tag">${p.dpStat}</span></td>
-      <td>${p.indoorType}</td>
-      <td>${p.driveTime}</td>
-      <td><strong>¥${p.costLow}–${p.costHigh}</strong></td>
-      <td>${p.bestFor}</td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = filtered.map(p => {
+    const c = p.actCalc(b.headcount);
+    const totLow = c.low + b.taxiTotal;
+    const totHigh = c.high + b.taxiTotal;
+    const ok = totHigh <= b.teamCap;
+    return `
+      <tr class="clickable ${p.id === activePlanId ? 'selected-row' : ''}" data-id="${p.id}">
+        <td><strong>方案 ${p.id}</strong></td>
+        <td>${p.tag}</td>
+        <td>${p.indoorType}</td>
+        <td>¥${c.low}${c.high !== c.low ? '–' + c.high : ''}</td>
+        <td><strong>¥${totLow}${totHigh !== totLow ? '–' + totHigh : ''}</strong></td>
+        <td><span class="${ok ? 'fit-ok' : 'fit-over'}">${ok ? '✅ 达标' : '⚠️ 略超'}</span></td>
+        <td>${p.pros.slice(0, 36)}…</td>
+      </tr>
+    `;
+  }).join('');
 
   tbody.querySelectorAll('tr').forEach(tr => {
     tr.addEventListener('click', () => {
       highlightMap(tr.dataset.id);
-      const targetCard = document.querySelector(`.card[data-id="${tr.dataset.id}"]`);
-      if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const card = document.querySelector(`.card[data-id="${tr.dataset.id}"]`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
 
   const grid = document.getElementById('cardsGrid');
   grid.innerHTML = filtered.map(p => {
-    const remainMin = b.afternoonPer - p.costHigh;
-    const remainMax = b.afternoonPer - p.costLow;
-    const fits = remainMin >= 0;
-    const picked = pickedSet.has(p.id);
+    const c = p.actCalc(b.headcount);
+    const totLow = c.low + b.taxiTotal;
+    const totHigh = c.high + b.taxiTotal;
+    const ok = totHigh <= b.teamCap;
+    const remainMin = b.teamCap - totHigh;
+    const remainMax = b.teamCap - totLow;
     return `
       <article class="card ${p.id === activePlanId ? 'active-card' : ''}" data-id="${p.id}">
         <div class="card-head">
@@ -835,82 +524,34 @@ function renderPlans() {
             <h3 class="card-title">${p.name}</h3>
             <div class="badges">${p.badges.map(bg => `<span class="badge ${bg.cls}">${bg.text}</span>`).join('')}</div>
           </div>
-          <button class="pick-btn ${picked ? 'picked' : ''}" data-pick="${p.id}">${picked ? '★ 已收藏' : '☆ 收藏'}</button>
         </div>
-
         <div class="meta-grid">
-          <div>点评口碑<b>${p.dpStat}</b></div>
-          <div>环境 / 车程<b>${p.indoorType} · ${p.driveTime}</b></div>
-          <div>下午预估/人<b>¥${p.costLow}–${p.costHigh}</b></div>
+          <div>环境类型<b>${p.indoorType}</b></div>
+          <div>${b.headcount}人活动费<b>¥${c.low}${c.high !== c.low ? '–' + c.high : ''}</b></div>
+          <div>含车费总计<b>¥${totLow}${totHigh !== totLow ? '–' + totHigh : ''}</b></div>
         </div>
-
         <ol class="timeline">${p.timeline.map(s => `<li><span class="t">${s.t}</span>${s.d}</li>`).join('')}</ol>
         <div class="poi-box">${p.pois.map(item => `<div>📍 ${item}</div>`).join('')}</div>
-
         <div class="pros-cons">
           <div class="pros"><strong>优点：</strong>${p.pros}</div>
           <div class="cons"><strong>注意：</strong>${p.cons}</div>
         </div>
-
         <div class="budget-bar">
           <span>明细：${p.costDetail}</span>
-          <span class="${fits ? 'fit-ok' : 'fit-over'}">
-            ${fits ? `✅ 符合预算（余 ¥${remainMin}–${remainMax}/人）` : `⚠️ 高限略超 ¥${Math.abs(remainMin)}/人`}
+          <span class="${ok ? 'fit-ok' : 'fit-over'}">
+            ${ok ? `✅ 符合 ¥${b.teamCap}（余 ¥${remainMin}${remainMax !== remainMin ? '–' + remainMax : ''}）` : `⚠️ 高限超 ¥${Math.abs(remainMin)}`}
           </span>
         </div>
-
-        <div class="sources">来源：${p.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')}</div>
       </article>
     `;
   }).join('');
 
   grid.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('click', e => {
-      if (e.target.closest('button') || e.target.closest('a')) return;
-      highlightMap(card.dataset.id);
-    });
-  });
-
-  grid.querySelectorAll('.pick-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.pick;
-      if (pickedSet.has(id)) pickedSet.delete(id); else pickedSet.add(id);
-      updatePickedSummary();
-      renderPlans();
-    });
+    card.addEventListener('click', () => highlightMap(card.dataset.id));
   });
 
   if (filtered.some(p => p.id === activePlanId)) highlightMap(activePlanId);
   else if (filtered.length > 0) highlightMap(filtered[0].id);
-}
-
-function renderPoiTable() {
-  const q = (document.getElementById('poiSearch').value || '').trim().toLowerCase();
-  const rows = POI_DIRECTORY.filter(p =>
-    !q || `${p.name} ${p.cat} ${p.area} ${p.rating} ${p.price}`.toLowerCase().includes(q)
-  );
-  const tbody = document.getElementById('poiTableBody');
-  tbody.innerHTML = rows.map(p => `
-    <tr class="${p.coordKey ? 'clickable' : ''}" data-coord="${p.coordKey || ''}">
-      <td><strong>${p.name}</strong></td>
-      <td>${p.cat}</td>
-      <td>${p.area}</td>
-      <td>${p.rating}</td>
-      <td>${p.price}</td>
-      <td>${p.coordKey ? '<span style="color:var(--primary);font-weight:600">📍 点击定位</span>' : '<span style="color:var(--muted)">商圈参考</span>'}</td>
-    </tr>
-  `).join('');
-
-  tbody.querySelectorAll('tr[data-coord]').forEach(tr => {
-    const key = tr.dataset.coord;
-    if (!key) return;
-    tr.addEventListener('click', () => {
-      const [lat, lng] = gcjToWgs(COORDS[key][0], COORDS[key][1]);
-      map.setView([lat, lng], 14);
-      if (markers[key]) markers[key].openPopup();
-      document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
 }
 
 document.querySelectorAll('#filterTabs .tab').forEach(tab => {
@@ -918,21 +559,16 @@ document.querySelectorAll('#filterTabs .tab').forEach(tab => {
     document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     currentFilter = tab.dataset.filter;
-    renderPlans();
+    render();
   });
 });
-
-['budgetPer', 'headcount', 'dinnerPer'].forEach(id => {
-  document.getElementById(id).addEventListener('input', renderPlans);
-});
-document.getElementById('poiSearch').addEventListener('input', renderPoiTable);
+['teamCap', 'headcount', 'taxiTotal'].forEach(id => document.getElementById(id).addEventListener('input', render));
 document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
   cb.addEventListener('change', () => cb.nextElementSibling.classList.toggle('done', cb.checked));
 });
 
 initMap();
-renderPlans();
-renderPoiTable();
+render();
 </script>
 </body>
 </html>
