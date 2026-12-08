@@ -163,7 +163,7 @@
       </div>
       <div class="note-small">说明：打车按 12 人分 3–4 辆网约车两程合计约 ¥180 预留；若团队大巴可用，把“打车预留”改成 0 即可自动释放 ¥180 空间。</div>
       <div class="dinner-note">
-        <strong>🍽️ 衔接晚餐策略</strong>：晚上江南宴菜品极硬，下午严选 <strong>4 套全队 ≤ ¥1,000（含打车）</strong>、<strong>无需自带装备且不出臭汗</strong> 的方案（已排除羽毛球、桌球、汤泉及超预算项目），周四天气最新预报转晴无雨，非常适合轻户外腾肚子或茶馆/棋牌小聚。
+        <strong>🍽️ 衔接晚餐策略</strong>：晚上江南宴菜品极硬，下午严选 <strong>8 套全队 ≤ ¥1,000（含打车）</strong>、<strong>无需自带装备且不出臭汗</strong> 的方案（已排除羽毛球、桌球、汤泉、看电影及超预算项目），周四天气预报转晴无雨，覆盖徒步腾肚子、江南评弹/博物馆、KTV、平价DIY、茶馆与棋牌。
       </div>
     </div>
 
@@ -183,10 +183,11 @@
 
   <div class="toolbar">
     <div class="tabs" id="filterTabs">
-      <button class="tab active" data-filter="all">全部 4 套（均 ≤ ¥1,000）</button>
-      <button class="tab" data-filter="active">徒步腾肚子（免装备）</button>
-      <button class="tab" data-filter="outdoor">含园林/自然</button>
-      <button class="tab" data-filter="chill">喝茶/打牌</button>
+      <button class="tab active" data-filter="all">全部 8 套（均 ≤ ¥1,000）</button>
+      <button class="tab" data-filter="active">徒步腾肚子</button>
+      <button class="tab" data-filter="culture">江南文化/评弹/博物馆</button>
+      <button class="tab" data-filter="indoor">纯室内不怕冷</button>
+      <button class="tab" data-filter="chill">喝茶/KTV/DIY/打牌</button>
     </div>
   </div>
 
@@ -254,13 +255,13 @@ function gcjToWgs(lat, lng) {
 
 const COORDS = {
   hilton:     [31.639918, 120.762479],
-  yueshanxuan:[31.669229, 120.728851], // 虞山林场鹤顶上/兴福寺片区
-  fuhan:      [31.672025, 120.753975],
-  tianming:   [31.654095, 120.756343],
+  yueshanxuan:[31.669229, 120.728851],
+  qinhu:      [31.636075, 120.758425],
   wanda:      [31.684596, 120.734243],
   zengzhao:   [31.641833, 120.736060],
   yanyuan:    [31.648659, 120.743128],
   fangta:     [31.645460, 120.748819],
+  museum:     [31.651000, 120.740500],
   shanghu:    [31.635698, 120.684262]
 };
 
@@ -343,7 +344,108 @@ const PLANS = [
   },
   {
     id: '4',
-    name: '方案 4｜自助棋牌室 3 间包厢（掼蛋 / 麻将 / 桌游）',
+    name: '方案 4｜虞山书场听地道评弹 + 逛方塔街',
+    tag: '本地非遗 · 最有常熟味',
+    categories: ['indoor', 'culture', 'chill'],
+    indoorType: '100% 室内书场',
+    actCalc: (n) => ({ low: n * 25, high: n * 42 }),
+    routeKeys: ['hilton', 'fangta', 'yueshanxuan'],
+    badges: [
+      { text: '🎭 评弹第二故乡', cls: 'b-dp' },
+      { text: '二层展馆免费', cls: 'b-green' },
+      { text: '纯室内暖和', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，10 分钟到方塔商园二区8号「常熟评弹艺术馆 / 虞山书场」' },
+      { t: '14:00', d: '先逛免费二层评弹艺术展，再到一楼虞山书场喝茶听地道苏州评弹（约 1.5–2 小时）' },
+      { t: '16:15', d: '出门顺路逛方塔街/方塔园散步消食，17:15 打车 10 分钟到阅山轩' }
+    ],
+    pois: [
+      '<strong>常熟评弹艺术馆（虞山书场）</strong>：方塔商园二区8号（紧邻方塔园/方塔街）；展区免费，书场常年演出需购票（周四下午场次与票价待提前确认）。'
+    ],
+    pros: '常熟最具辨识度的文化体验（“江南第一书码头”），纯室内暖和、价格极低、全队含车费仅约 ¥480–680。',
+    cons: '需提前确认本周四（12/10）下午是否有演出场次及票价；对不习惯吴语软侬的同事可能偏小众。',
+    costDetail: '书场门票+茶水预估 ¥25–42 × 人数（待核实当日场次）+ 打车'
+  },
+  {
+    id: '5',
+    name: '方案 5｜周四下午场 KTV 豪华大包欢唱 3 小时',
+    tag: '纯室内嗨唱 · 价格洼地',
+    categories: ['indoor', 'chill'],
+    indoorType: '100% 室内大包厢',
+    actCalc: (n) => ({ low: 400, high: 600 }),
+    routeKeys: ['hilton', 'qinhu', 'yueshanxuan'],
+    badges: [
+      { text: '🎤 工作日下午超便宜', cls: 'b-green' },
+      { text: '12人一间大包', cls: 'b-blue' },
+      { text: '不冷场不出汗', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，5–10 分钟到琴湖城市广场 / 虞景文华 / 万达量贩 KTV' },
+      { t: '14:00', d: '工作日下午场大包欢唱 3 小时（自带/配饮品小食，麦霸唱K+不唱的聊天玩骰子）' },
+      { t: '17:15', d: '整队打车 10 分钟直奔阅山轩吃江南宴' }
+    ],
+    pois: [
+      '<strong>琴湖城市广场 3 号楼 / 虞景文华 3 幢 3F / 万达商圈 KTV</strong>：常熟热评 KTV 集中区，周四下午场团购通常比晚间便宜 60%+（具体大包团购价以美团/点评当日为准）。'
+    ],
+    pros: '工作日下午是 KTV 绝对价格洼地，12 人开 1 间大包全员在一起氛围热闹、纯室内恒温、预算稳在 ¥580–780。',
+    cons: '需提前 1 天在美团/点评确认可坐 12 人的大包下午场团购价及是否需预约。',
+    costDetail: '下午场大包3h(预估¥220–400) + 饮品果盘(¥180–200) + 打车'
+  },
+  {
+    id: '6',
+    name: '方案 6｜平价非遗 / 拼豆 DIY（当天可带走伴手礼）',
+    tag: '轻松手作 · 琴湖近酒店',
+    categories: ['indoor', 'chill', 'culture'],
+    indoorType: '100% 室内手工坊',
+    actCalc: (n) => ({ low: n * 34, high: n * 48 }),
+    routeKeys: ['hilton', 'qinhu', 'yueshanxuan'],
+    badges: [
+      { text: '🔥 点评DIY榜实查', cls: 'b-dp' },
+      { text: '当天可带走', cls: 'b-green' },
+      { text: '距希尔顿5分钟', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，5–8 分钟到琴湖片区手工坊' },
+      { t: '14:00', d: '体验拼豆 / 非遗漆扇 / 香囊 / 石膏娃娃彩绘（避开需烧制 2 周的陶艺，2 小时轻松出成品当天带走）' },
+      { t: '16:30', d: '带好作品出发，打车 12 分钟前往阅山轩吃晚饭' }
+    ],
+    pois: [
+      '<strong>鲸物拼豆·银饰·陶艺DIY团建（琴湖店）</strong>：琴湖片区，大众点评消费人均 <strong>¥34</strong>。',
+      '<strong>山有木手作（琴湖明日星洲25幢108号）</strong>：点评 <strong>4.7★ · 250条 · DIY榜#1</strong>，12:00起营业；实查石膏娃娃团购 <strong>¥48</strong>，另有漆扇、香囊等平价项目。'
+    ],
+    pros: '距离希尔顿极近；选漆扇/拼豆/香囊/石膏娃娃人均仅 ¥34–48，全队含车费 ¥580–760，成品当天带走超有纪念意义。',
+    cons: '12 人同时进店需提前 1 天电话确认工位数量和项目当日团购价；门口停车位较紧。',
+    costDetail: '点评实查/参考平价DIY ¥34–48 × 人数 + 打车'
+  },
+  {
+    id: '7',
+    name: '方案 7｜常熟博物馆（免费）+ 虞山脚咖啡小坐',
+    tag: '人文逛展 · 顺路省钱',
+    categories: ['indoor', 'culture', 'active'],
+    indoorType: '室内展馆 + 咖啡',
+    actCalc: (n) => ({ low: n * 25, high: n * 30 }),
+    routeKeys: ['hilton', 'museum', 'yueshanxuan'],
+    badges: [
+      { text: '🏛️ 博物馆免费开放', cls: 'b-green' },
+      { text: '💰 全队仅 ¥480–540', cls: 'b-green' },
+      { text: '就在去阅山轩路上', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，10 分钟到北门大街 1 号「常熟博物馆」（虞山脚下）' },
+      { t: '14:00', d: '免费逛展 1.5 小时（历史文化展厅、虞山派古琴艺术馆、王石谷纪念馆），室内恒温走走看看很舒服' },
+      { t: '15:45', d: '在虞山脚 / 虞景文华喝杯热咖啡歇脚聊天，17:15 打车 5–8 分钟直达阅山轩' }
+    ],
+    pois: [
+      '<strong>常熟博物馆</strong>：常熟市北门大街1号，<strong>免费开放</strong>，周二至周日 09:00–16:30（16:00 停止入馆）。'
+    ],
+    pros: '全程室内不怕冷又能走动消食，紧挨虞山公园与阅山轩几乎零绕路，全队开销不到 ¥550。',
+    cons: '节奏偏安静文艺，适合喜欢历史文化与轻松聊天的团队。',
+    costDetail: '博物馆 ¥0 + 咖啡热饮 ¥25–30 × 人数 + 打车'
+  },
+  {
+    id: '8',
+    name: '方案 8｜自助棋牌室 3 间包厢（掼蛋 / 麻将 / 桌游）',
     tag: '纯室内备选 · 社交零压力',
     categories: ['indoor', 'chill'],
     indoorType: '100% 室内包厢',
@@ -376,10 +478,12 @@ function initMap() {
   const labels = {
     hilton: ['起点：常熟龙腾希尔顿酒店', '#0f6cbd'],
     yueshanxuan: ['终点：阅山轩（兴福片区）', '#d97706'],
+    qinhu: ['琴湖商圈（KTV / 平价DIY手工坊）', '#0e7a5c'],
     wanda: ['久雀自助棋牌茶室(万达店)', '#0e7a5c'],
     zengzhao: ['曾赵园(免费)', '#0e7a5c'],
     yanyuan: ['燕园 / 泠泉·燕园', '#0e7a5c'],
-    fangta: ['方塔园(免费)', '#0e7a5c'],
+    fangta: ['方塔园(免费) / 虞山书场评弹馆', '#0e7a5c'],
+    museum: ['常熟博物馆(免费)', '#0e7a5c'],
     shanghu: ['尚湖风景区(1号门)', '#0e7a5c']
   };
   Object.keys(labels).forEach(k => {
