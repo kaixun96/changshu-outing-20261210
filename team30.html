@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>常熟周四下午团建方案（30人 · 人均 ¥160 独立版）· 2026年12月10日</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #182230;
+    --muted: #5c6b7f;
+    --border: #e3e8ef;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --accent: #0e7a5c;
+    --accent-soft: #e6f6f0;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b42318;
+    --danger-soft: #fee4e2;
+    --dp: #f63;
+    --dp-soft: #fff2eb;
+    --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 22px 16px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #312e81 0%, #4338ca 52%, #0f766e 100%);
+    color: #fff; border-radius: 18px; padding: 24px 26px;
+    box-shadow: 0 10px 28px rgba(49, 46, 129, 0.18); margin-bottom: 18px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 23px; }
+  .hero .sub { opacity: 0.92; font-size: 13.5px; margin: 0 0 14px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.26); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
+  .top-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 900px) { .top-grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .panel h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .calc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .calc-row { grid-template-columns: 1fr; } }
+  .calc-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .calc-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .calc-box input { width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 6px 8px; font-size: 15px; font-weight: 600; color: var(--text); background: #fff; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi { border-radius: 10px; padding: 10px 12px; background: var(--primary-soft); }
+  .kpi.green { background: var(--accent-soft); }
+  .kpi .k-label { font-size: 12px; color: var(--muted); }
+  .kpi .k-val { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .kpi.green .k-val { color: var(--accent); }
+  .note-small { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .cap-note { margin-top: 12px; background: var(--primary-soft); border: 1px solid #c7d2fe; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #312e81; }
+  #map { width: 100%; height: 320px; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 6px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .tab:hover { border-color: var(--primary); color: var(--primary); }
+  .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 13px; }
+  th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #f8fafc; font-weight: 600; color: #344054; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover { background: #f5f7ff; }
+  tr.selected-row { background: var(--primary-soft); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px; }
+  @media (max-width: 880px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 11px; }
+  .card.active-card { border-color: var(--primary); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-title { margin: 0; font-size: 16.5px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+  .b-blue { background: var(--primary-soft); color: var(--primary); }
+  .b-green { background: var(--accent-soft); color: var(--accent); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-red { background: var(--danger-soft); color: var(--danger); }
+  .b-dp { background: var(--dp-soft); color: #c43c00; }
+  .pick-btn { border: 1px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .pick-btn.picked { background: var(--primary); color: #fff; }
+  .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f8fafc; border-radius: 10px; padding: 9px 10px; font-size: 12px; }
+  .meta-grid b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
+  .timeline { margin: 0; padding-left: 16px; font-size: 13px; }
+  .timeline li { margin-bottom: 4px; }
+  .timeline .t { font-weight: 700; color: var(--primary); margin-right: 6px; }
+  .poi-box { background: #fafcff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; }
+  .poi-box div { margin-bottom: 4px; }
+  .poi-box div:last-child { margin-bottom: 0; }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.5px; }
+  @media (max-width: 520px) { .pros-cons { grid-template-columns: 1fr; } }
+  .pros { background: #f2fbf7; border-radius: 8px; padding: 8px 10px; }
+  .cons { background: #fff8eb; border-radius: 8px; padding: 8px 10px; }
+  .pros strong { color: var(--accent); }
+  .cons strong { color: var(--warn); }
+  .budget-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12.5px; }
+  .fit-ok { color: var(--accent); font-weight: 700; }
+  .fit-over { color: var(--danger); font-weight: 700; }
+  .sources { font-size: 11.5px; color: var(--muted); }
+  .sources a { color: var(--primary); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input { margin-top: 4px; transform: scale(1.15); cursor: pointer; }
+  .checklist label.done { text-decoration: line-through; color: var(--muted); }
+  .footer-note { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>常熟周四下午团建方案（30人 · 人均 ¥160 独立版）</h1>
+    <p class="sub">2026年12月10日（周四） · 起点：常熟龙腾希尔顿酒店（富春江西路88号） · 下午窗口 13:45 – 17:30/18:00</p>
+    <div class="pills">
+      <span class="pill">👥 团队规模：30 人（主打大容量/可分组接待）</span>
+      <span class="pill">💰 下午预算：人均 ¥160（总池 ¥4,800）</span>
+      <span class="pill">☀️ 天气：阴转晴 1℃–9℃ · 西北风&lt;3级 · 日落 16:55</span>
+      <span class="pill">🚫 排除项：不爬虞山（周五上午已安排）</span>
+    </div>
+  </section>
+
+  <section class="top-grid">
+    <div class="panel">
+      <h2>
+        <span>💰 30人预算实时测算器</span>
+        <span style="font-size:12px;font-weight:400;color:var(--muted)">默认人均 ¥160 × 30 人 = ¥4,800</span>
+      </h2>
+      <div class="calc-row">
+        <div class="calc-box">
+          <label>实到人数（人）</label>
+          <input id="headcount" type="number" value="30" step="1" min="1" max="100" />
+        </div>
+        <div class="calc-box">
+          <label>下午人均上限（元）</label>
+          <input id="budgetPer" type="number" value="160" step="10" min="0" />
+        </div>
+        <div class="calc-box">
+          <label>交通预留（元/人，有大巴填0）</label>
+          <input id="taxiPer" type="number" value="15" step="5" min="0" />
+        </div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="k-label">团队总预算池</div>
+          <div class="k-val" id="kpiTotal">¥4,800</div>
+        </div>
+        <div class="kpi green">
+          <div class="k-label">扣车费后活动人均</div>
+          <div class="k-val" id="kpiActPer">¥145</div>
+        </div>
+        <div class="kpi green">
+          <div class="k-label">扣车费后活动总额</div>
+          <div class="k-val" id="kpiActTotal">¥4,350</div>
+        </div>
+      </div>
+      <div class="note-small">说明：30 人若用团队大巴接驳，把“交通预留”改为 0 即可多出 ¥450 空间；若分 8 辆网约车往返，默认按 ¥15/人预留。</div>
+      <div class="cap-note">
+        <strong>👥 30 人大团选址核心原则</strong>：已剔除“仅能坐 10–15 人的小茶馆/小手工坊”，所有 8 套方案均按 <strong>30 人整团大容量直入</strong> 或 <strong>清晰分组并行（如 5 组×6 人 / 3 间 10 人大包）</strong> 设计，并标注需提前锁定的接待门槛。
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <span>🗺️ 常熟真实交互地图（OpenStreetMap · 高德坐标转 WGS84）</span>
+        <span id="mapActiveLabel" style="font-size:12px;font-weight:600;color:var(--primary)">点击任意方案高亮路线</span>
+      </h2>
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><i class="dot" style="background:#4f46e5"></i>起点：龙腾希尔顿</span>
+        <span><i class="dot" style="background:#f63"></i>点评高分大容量室内</span>
+        <span><i class="dot" style="background:#0e7a5c"></i>5A景区/文化场馆/竞技</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-filter="all">全部 8 套（30人可用）</button>
+      <button class="tab" data-filter="whole">整团30人直入</button>
+      <button class="tab" data-filter="split">分组PK/并行</button>
+      <button class="tab" data-filter="indoor">100% 纯室内</button>
+      <button class="tab" data-filter="outdoor">含自然/园林</button>
+    </div>
+    <div style="font-size:13px;color:var(--muted)">
+      已收藏候选：<strong id="pickedSummary" style="color:var(--primary)">暂无（点卡片右上角收藏）</strong>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>方案</th>
+          <th>30人接待方式</th>
+          <th>室内/户外</th>
+          <th>活动预估/人</th>
+          <th>30人含车总计</th>
+          <th>vs ¥160/人</th>
+          <th>核心亮点</th>
+        </tr>
+      </thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+  </div>
+
+  <section class="cards" id="cardsGrid"></section>
+
+  <section class="panel">
+    <h2>✅ 30人团建出发前确认清单（未经同意不订票、不代发消息）</h2>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1"><strong>确认交通</strong>：30 人优先争取团队大巴周四下午待命（省事且省 ¥450+）；若打网约车需提前分好 8 组车长。</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><strong>确认晚餐衔接地点</strong>：本页默认以希尔顿出发、17:30 结束核算，请根据 30 人最终晚餐餐厅位置微调发车时间。</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><strong>提前 1–2 天锁大团容量</strong>：若选足浴 SPA（方案 3）、卡丁车包场（方案 4）、KTV 3 大包（方案 6）或剧本杀/密室 5 组（方案 7），务必电话确认周四下午并发接待上限与团购价。</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4"><strong>景区冬季闭园卡点</strong>：尚湖与沙家浜 12 月均为 <strong>16:00 停止入园、16:30 闭园</strong>（尚湖水上森林 16:10 截止），13:45 务必准时发车。</label></li>
+    </ul>
+  </section>
+
+  <div class="footer-note">
+    独立版本：30人 · 人均 ¥160（2026-12-09 生成，与 12 人轻预算版完全隔离） · 价格口径基于 2026-12-07/08 大众点评与公开平台实查，正式团购/团体价以预订前二次确认为准。
+  </div>
+</div>
+
+<script>
+function gcjToWgs(lat, lng) {
+  const PI = Math.PI, a = 6378245.0, ee = 0.00669342162296594323;
+  function tLat(x, y) {
+    let r = -100 + 2*x + 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+    r += (20*Math.sin(6*x*PI) + 20*Math.sin(2*x*PI))*2/3;
+    r += (20*Math.sin(y*PI) + 40*Math.sin(y/3*PI))*2/3;
+    r += (160*Math.sin(y/12*PI) + 320*Math.sin(y*PI/30))*2/3;
+    return r;
+  }
+  function tLng(x, y) {
+    let r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+    r += (20*Math.sin(6*x*PI) + 20*Math.sin(2*x*PI))*2/3;
+    r += (20*Math.sin(x*PI) + 40*Math.sin(x/3*PI))*2/3;
+    r += (150*Math.sin(x/12*PI) + 300*Math.sin(x/30*PI))*2/3;
+    return r;
+  }
+  let dLat = tLat(lng - 105, lat - 35);
+  let dLng = tLng(lng - 105, lat - 35);
+  const radLat = lat / 180 * PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - ee * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  dLat = (dLat * 180) / ((a * (1 - ee)) / (magic * sqrtMagic) * PI);
+  dLng = (dLng * 180) / (a / sqrtMagic * Math.cos(radLat) * PI);
+  return [lat - dLat, lng - dLng];
+}
+
+const COORDS = {
+  hilton:    [31.639918, 120.762479],
+  shanghu:   [31.635698, 120.684262],
+  fuhan:     [31.672025, 120.753975],
+  hezi:      [31.665204, 120.770062],
+  yinxiang:  [31.649231, 120.759643],
+  qinhu:     [31.636075, 120.758425],
+  fangta:    [31.645460, 120.748819],
+  zengzhao:  [31.641833, 120.736060],
+  wanda:     [31.684596, 120.734243],
+  shajiabang:[31.554585, 120.803913]
+};
+
+const PLANS = [
+  {
+    id: '1',
+    name: '方案 1｜尚湖水上森林红杉 + 观光车 + 竹筏/画舫游湖',
+    capacity: '整团 30 人轻松直入',
+    categories: ['whole', 'outdoor'],
+    indoorType: '5A户外景区',
+    perLow: 100,
+    perHigh: 135,
+    routeKeys: ['hilton', 'shanghu'],
+    badges: [
+      { text: '👑 30人最稳首选', cls: 'b-blue' },
+      { text: '点评4.5★ · 9251条', cls: 'b-dp' },
+      { text: '周四转晴无雨', cls: 'b-green' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿准时发车（大巴/8辆车），15–20 分钟抵达尚湖 1 号门' },
+      { t: '14:10', d: '乘景区观光车直奔水上森林 → 分批乘竹筏穿红杉林（或 30 人包画舫游湖，画舫 10 人起航）' },
+      { t: '16:15', d: '赶在 16:30 闭园前离园，顺路在尚湖/虞山片区喝热饮或直接赴晚宴' }
+    ],
+    pois: [
+      '<strong>尚湖风景区</strong>：环湖南路西端1号门；12月开放 08:00–16:30（16:00停入园，水上森林16:10截止）；淡季线上门票约 ¥50 + 观光车 ¥20 + 竹筏 ¥25–30（或画舫 ¥40）。',
+      '<strong>湖畔露营/茶歇延伸</strong>：景区内「遍野UTOPIA露营（尚湖店）」（☎ 15606215030）可提前电询 30 人冬季热茶接待。'
+    ],
+    pros: '5A 景区空间极大，30 人完全不拥挤、拍大合照最出片；周四预报阴转晴 1℃–9℃ 无雨，14:00–16:00 正好有阳光；坐观光车+竹筏留力给周五爬虞山。',
+    cons: '湖面有微风需穿厚外套；30 人坐竹筏需分批排队，务必 14:45 前到码头。',
+    costDetail: '线上门票 ¥50–60 + 观光车 ¥20 + 竹筏/画舫 ¥25–40 + 热饮 ¥15',
+    sources: [
+      { label: '苏州本地宝·尚湖', url: 'https://m.suzhou.bendibao.com/jingdian/shanghufengjingqu/' },
+      { label: '尚湖画舫/竹筏攻略', url: 'https://www.wingontravel.com/discovery/scenic-shanghu-lake-scenic-area-10558623' }
+    ]
+  },
+  {
+    id: '2',
+    name: '方案 2｜富韩汤泉 24h 浴资 + 2楼棋牌/台球/小吃自由配',
+    capacity: '整团 30 人直入（3层大店）',
+    categories: ['whole', 'indoor'],
+    indoorType: '100% 恒温室内',
+    perLow: 110,
+    perHigh: 140,
+    routeKeys: ['hilton', 'fuhan'],
+    badges: [
+      { text: '🔥 点评休闲榜 #1', cls: 'b-dp' },
+      { text: '实查浴资 ¥59.9', cls: 'b-green' },
+      { text: '纯室内最暖和', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，12 分钟到海虞北路55号「富韩汤泉（常熟店）」（有两个大停车场）' },
+      { t: '14:00', d: '1楼泡汤汗蒸 + 2楼棋牌室/台球/电竞/格子铺休息（人均 ¥160 含 ¥59.9 浴资外，还够每人花 ¥60–80 吃果盘小吃或开棋牌桌）' },
+      { t: '17:15', d: '洗完清清爽爽换装集合，直接赴晚饭' }
+    ],
+    pois: [
+      '<strong>富韩汤泉（常熟店）</strong>：海虞北路55号，☎ 0512-52988988，全天营业；点评 <strong>4.5★ · 7,929条</strong>，实查团购 <strong>24h成人浴资 ¥59.9</strong>（年售3.1万+）。'
+    ],
+    pros: '三层大场馆 + 双大停车场，30 人同时进店毫无压力；1℃–9℃ 冬天最暖和；¥160 预算除了浴资还能覆盖场内饮品小吃和棋牌台球。',
+    cons: '点评实查提醒：吃喝/棋牌/搓澡均另付费（非免费自助）；女汤仅 2 个小池、淋浴偏少；男女分浴后再到 2 楼汇合。',
+    costDetail: '实查浴资 ¥59.9 + 场内小吃水果/棋牌台球分摊 ¥50–80',
+    sources: [
+      { label: '大众点评·富韩汤泉实查', url: 'https://www.dianping.com/shop/k244WcjJaCZla6fI' }
+    ]
+  },
+  {
+    id: '3',
+    name: '方案 3｜高分影院足道 / 采耳体验（和子 / 月宫3D）',
+    capacity: '30 人需提前锁技师 / 分两店',
+    categories: ['split', 'indoor'],
+    indoorType: '100% 室内包厢',
+    perLow: 105,
+    perHigh: 145,
+    routeKeys: ['hilton', 'yinxiang', 'hezi'],
+    badges: [
+      { text: '🔥 点评4.7★实查', cls: 'b-dp' },
+      { text: '采耳¥91.9 / 基础足浴', cls: 'b-green' },
+      { text: '30人须提前约技师', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发 → 印象城 3F「月宫3D影院式足道」或世茂「和子足浴SPA」（30 人可按 15+15 拆两家店或错峰）' },
+      { t: '14:10', d: '享受 60–70 分钟基础足疗或采耳 + 巨幕看电影 + 免费主食小吃（避开 ¥249–300 高端精油 SPA）' },
+      { t: '17:00', d: '全身回血结束，轻松去吃晚饭' }
+    ],
+    pois: [
+      '<strong>和子足浴SPA（世茂店）</strong>：创富世纪6幢301，☎ 0512-83382888，点评 <strong>4.7★ · 3,239条</strong>，实查采耳30m <strong>¥91.9</strong>（基础足浴团购约 ¥130–145）。',
+      '<strong>月宫3D影院式足道（印象城3F）</strong>：海虞南路88号，点评 <strong>4.7★ · 446条</strong>，消费人均 ¥105（新店无烟味、川厨主食好评；无三人间）。'
+    ],
+    pros: '程序员最受欢迎的解压项目；选基础足浴/采耳档位可稳控在 ¥145 以内；印象城与世茂距希尔顿仅 8–12 分钟。',
+    cons: '<strong>30 人最大瓶颈是技师数量</strong>：单店周四下午可能凑不齐 30 位同时上钟技师，务必提前 2 天电话核实或拆成两家店并行。',
+    costDetail: '基础足浴/采耳团购 ¥92–145（不含超预算的 ¥250+ SPA 套餐）',
+    sources: [
+      { label: '大众点评·和子足浴', url: 'https://www.dianping.com/shop/iiUWRgNHKYKKvcan' },
+      { label: '大众点评·月宫印象城店', url: 'https://www.dianping.com/shop/FuD3gYtitajfJHM9' }
+    ]
+  },
+  {
+    id: '4',
+    name: '方案 4｜室内卡丁车 30 人大奖赛（5组×6人排位+决赛）',
+    capacity: '分 5 组轮流刷圈（完美适配 30 人）',
+    categories: ['split', 'indoor'],
+    indoorType: '100% 室内赛场',
+    perLow: 115,
+    perHigh: 145,
+    routeKeys: ['hilton', 'qinhu', 'yinxiang'],
+    badges: [
+      { text: '🏎️ 30人天然成锦标赛', cls: 'b-blue' },
+      { text: '距希尔顿极近', cls: 'b-green' },
+      { text: '需提前约包场', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发 → 印象城「酷漂e族卡丁车」或酒店旁琴湖溪里 2F「极客卡丁」' },
+      { t: '14:05', d: '30 人抽签分 5 组（每组 6 人）跑 2 轮计时赛 + 最快 6 人总决赛颁奖，场边观赛加油氛围极炸' },
+      { t: '16:15', d: '赛后在印象城/琴湖溪里喝咖啡自由聊天，17:15 出发赴晚宴' }
+    ],
+    pois: [
+      '<strong>酷漂e族卡丁车（印象城店）</strong>：海虞南路88号印象城内，工作日 13:00–22:00。',
+      '<strong>极客卡丁赛车运动馆</strong>：琴湖路58号琴湖溪里花园城 2F（紧邻希尔顿，90m 室内电动赛道）。'
+    ],
+    pros: '30 人刚好撑起一场完整的“小组赛 + 决赛”车队锦标赛，观赛不冷场、纯室内不怕冷、不伤腿不影响周五爬虞山。',
+    cons: '30 人需提前 2 天电话谈周四下午团体包场/多轮次套票价，确认同时发车台数避免等待过久。',
+    costDetail: '卡丁车团体 2 轮预估 ¥90–120（待电询包场价）+ 咖啡饮品 ¥25',
+    sources: [
+      { label: '新浪·酷漂e族印象城店', url: 'https://auto.sina.cn/2026-07-28/detail-inikivui0431363.d.html?vt=4' },
+      { label: '常熟卡丁车场地汇总', url: 'https://aiqicha.baidu.com/details/ugknowledge?id=096b40ffc414b0035934c11b9337e44d' }
+    ]
+  },
+  {
+    id: '5',
+    name: '方案 5｜免费双园逛展 + 虞山书场评弹 / 大容量茶苑',
+    capacity: '整团 30 人轻松直入（132座书场 / 1270㎡茶苑）',
+    categories: ['whole', 'outdoor'],
+    indoorType: '轻户外 + 大容量室内',
+    perLow: 60,
+    perHigh: 110,
+    routeKeys: ['hilton', 'zengzhao', 'fangta'],
+    badges: [
+      { text: '🎭 132座书场/千平茶苑', cls: 'b-green' },
+      { text: '预算结余最多', cls: 'b-green' },
+      { text: '江南文化质感', cls: 'b-blue' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，10 分钟到古城免费园林「曾赵园」或「方塔园」逛园拍 30 人大合照（约 1 小时）' },
+      { t: '15:00', d: '二选一：①「常熟评弹艺术馆·虞山书场」（132座）喝茶听评弹；② 虞山脚「联珠茶苑」（1270㎡大厅+包间）或希尔顿 12F 琴湖大堂吧喝下午茶聊天' },
+      { t: '17:15', d: '轻松集合赴晚饭，零疲惫' }
+    ],
+    pois: [
+      '<strong>常熟评弹艺术馆（虞山书场）</strong>：方塔商园二区8号，可容 132 人；二层展馆免费，书场需购票（周四下午场次待核实）。',
+      '<strong>联珠茶苑</strong>：兴福管理区姜家湾21号，占地 1,270㎡ 设大厅/包间，☎ 0512-52850758（参考人均 ~¥46）。',
+      '<strong>希尔顿 12F 琴湖大堂吧</strong>：酒店内零车程，☎ 0512-52066666（30人茶歇报价待询）。'
+    ],
+    pros: '彻底避开小店坐不下 30 人的坑；费用仅 ¥60–110/人，预算非常宽裕；动静结合、老少皆宜。',
+    cons: '整体偏文艺休闲；需提前 1 天电话确认书场周四下午演出排期或茶苑 30 人座位预留。',
+    costDetail: '园林 ¥0 + 评弹/茶苑茶歇 ¥60–110/人',
+    sources: [
+      { label: '常熟评弹艺术馆/虞山书场', url: 'https://baike.baidu.com/item/%E5%B8%B8%E7%86%9F%E8%AF%84%E5%BC%B9%E8%89%BA%E6%9C%AF%E9%A6%86/251179' },
+      { label: '联珠茶苑信息', url: 'https://aiqicha.baidu.com/details/ugknowledge?id=db61e9abfbd9e425f4e79eed4f269bab' }
+    ]
+  },
+  {
+    id: '6',
+    name: '方案 6｜周四下午场 KTV 3 间豪华大包欢唱（每间 10 人）',
+    capacity: '3 间 10–12 人大包并行',
+    categories: ['split', 'indoor'],
+    indoorType: '100% 室内大包厢',
+    perLow: 60,
+    perHigh: 95,
+    routeKeys: ['hilton', 'qinhu'],
+    badges: [
+      { text: '🎤 性价比之王', cls: 'b-green' },
+      { text: '工作日下午3折档', cls: 'b-blue' },
+      { text: '自由串门互动', cls: 'b-green' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发，5–10 分钟到琴湖城市广场 / 虞景文华 / 万达量贩 KTV' },
+      { t: '14:00', d: '开 3 间相邻大包（如：麦霸嗨唱房 + 怀旧金曲房 + 棋牌聊天房），30 人自由串门欢唱 3 小时' },
+      { t: '17:15', d: '结束整队去吃晚饭' }
+    ],
+    pois: [
+      '<strong>琴湖城市广场 3 号楼 / 虞景文华 3 幢 3F / 万达商圈 KTV</strong>：工作日下午场包厢价格极低，3 间大包 + 饮品小吃总计约 ¥1,800–2,800。'
+    ],
+    pros: '工作日下午是 KTV 价格谷底，30 人人均只要 ¥60–95；按歌单分 3 个主题房还能互相串门，社交氛围拉满且不超预算。',
+    cons: '需提前 1 天在美团/点评锁定 3 间相邻豪华大包的周四下午场团购。',
+    costDetail: '3间大包3h(预估¥900–1,500) + 饮品果盘小吃(¥900–1,350)',
+    sources: [
+      { label: '常熟KTV商圈分布', url: 'https://m.map.360.cn/m/search/ranking/rt=review&cityid=320581&cat_new_name=KTV&cityname=%E5%B8%B8%E7%86%9F%E5%B8%82' }
+    ]
+  },
+  {
+    id: '7',
+    name: '方案 7｜30 人分桌剧本杀 / 实景密室逃脱（拆 5 组×6 人）',
+    capacity: '分 5 组（需提前核单店并发上限或双店并行）',
+    categories: ['split', 'indoor'],
+    indoorType: '100% 室内',
+    perLow: 105,
+    perHigh: 145,
+    routeKeys: ['hilton', 'wanda', 'fangta'],
+    badges: [
+      { text: '🧩 5组6人黄金局', cls: 'b-blue' },
+      { text: '烧脑协作强破冰', cls: 'b-green' },
+      { text: '须提前锁5组DM/房间', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿出发 → 万达广场商圈（剧本杀+密室扎堆，方便 30 人按兴趣拆成 5 组！）' },
+      { t: '14:10', d: '5 组同时开局（例如：3 桌 6 人欢乐/机制剧本杀 + 2 队 6 人非恐/微恐密室逃脱）' },
+      { t: '17:15', d: '万达集合，一起赴晚宴边吃边复盘' }
+    ],
+    pois: [
+      '<strong>万达商圈组合（最省心）</strong>：<strong>稀里糊图剧本杀</strong>（万达金福街2F，☎ 18706237002）+ <strong>魔异密室逃脱</strong>（万达金街22幢227，高德 3.9★）。',
+      '<strong>老城备选</strong>：<strong>无间密室</strong>（方塔东街致青春4F，高德 4.2★）+ <strong>T·I推理空间</strong>（泰安街142号）。'
+    ],
+    pros: '把剧本杀和密室放在同一个商圈（万达）让 30 人按兴趣自由分 5 组，既解决单店房间/DM 不足的问题，又照顾不同偏好。',
+    cons: '组织协调成本略高，务必提前 2 天统计每组人数并向门店锁死 5 场周四下午档期与团购价。',
+    costDetail: '单人剧本杀/密室预估 ¥90–130 + 饮品 ¥15',
+    sources: [
+      { label: '高德·稀里糊图剧本杀', url: 'https://www.amap.com/place/B0HGVAONL6' },
+      { label: '高德·常熟密室白领榜', url: 'https://ranks.amap.com/ranking/%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%B1/%E8%8B%8F%E5%B7%9E%E5%B8%82/%E7%99%BD%E9%A2%86' }
+    ]
+  },
+  {
+    id: '8',
+    name: '方案 8｜沙家浜 5A 湿地芦苇荡摇橹船（整团经典 · 适合大巴）',
+    capacity: '整团 30 人直入（5A 大景区）',
+    categories: ['whole', 'outdoor'],
+    indoorType: '全户外湿地',
+    perLow: 135,
+    perHigh: 145,
+    routeKeys: ['hilton', 'shajiabang'],
+    badges: [
+      { text: '点评景点榜 #1', cls: 'b-dp' },
+      { text: '9758条5A口碑', cls: 'b-green' },
+      { text: '无大巴会略超预算', cls: 'b-warn' }
+    ],
+    timeline: [
+      { t: '13:45', d: '希尔顿准时发车（强烈建议团队大巴），35 分钟抵沙家浜风景区' },
+      { t: '14:20', d: '入园坐观光车 + 5 艘手摇船穿芦苇荡 + 逛横泾老街（冬季 16:00 停入园，16:30 闭园）' },
+      { t: '16:30', d: '准时发车返城，17:10 左右抵达市区赴晚饭' }
+    ],
+    pois: [
+      '<strong>沙家浜风景区</strong>：沙家浜镇芦苇荡路188号，☎ 0512-52500000；点评 <strong>4.5★ · 9,758条</strong>；淡季开放 08:30–16:30（门票 ¥70–80 + 手摇船 ¥40 + 观光车 ¥25）。'
+    ],
+    pros: '常熟知名度最高的 5A 景区，30 人团队买团体票通常还可再议价；5 艘摇橹船齐发穿芦苇荡画面很有团建感。',
+    cons: '距市区东南 15–20km（往返车程约 70 分钟）；若无大巴需分 8 辆网约车（约 ¥35/人）会超出 ¥160/人上限。',
+    costDetail: '淡季门票 ¥70–80 + 手摇船 ¥40 + 观光车 ¥25（30人可电询景区团队折扣）',
+    sources: [
+      { label: '高德·沙家浜风景区', url: 'https://www.amap.com/place/B020007AML' },
+      { label: '沙家浜2026票价与开放时间', url: 'https://wenku.baidu.com/view/e60d5b00a017866fb84ae45c3b3567ec102ddcc4.html' }
+    ]
+  }
+];
+
+let map, routeLayer, markers = {};
+function initMap() {
+  const center = gcjToWgs(31.648, 120.742);
+  map = L.map('map').setView(center, 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  const pts = {
+    hilton:    ['起点：常熟龙腾希尔顿酒店', '#4f46e5'],
+    shanghu:   ['方案1：尚湖风景区(1号门)', '#0e7a5c'],
+    fuhan:     ['方案2：富韩汤泉(常熟店)', '#f63'],
+    hezi:      ['方案3：和子足浴SPA(世茂店)', '#f63'],
+    yinxiang:  ['方案3/4：常熟印象城(月宫足道/酷漂卡丁)', '#f63'],
+    qinhu:     ['方案4/6：琴湖溪里/琴湖城市广场(卡丁/KTV)', '#0e7a5c'],
+    zengzhao:  ['方案5：曾赵园(免费)', '#0e7a5c'],
+    fangta:    ['方案5/7：方塔园 / 虞山书场 / 无间密室', '#0e7a5c'],
+    wanda:     ['方案7：万达商圈(剧本杀+密室)', '#0e7a5c'],
+    shajiabang:['方案8：沙家浜风景区(东南15-20km)', '#0e7a5c']
+  };
+  Object.keys(pts).forEach(k => {
+    const [lat, lng] = gcjToWgs(COORDS[k][0], COORDS[k][1]);
+    markers[k] = L.circleMarker([lat, lng], {
+      radius: k === 'hilton' ? 9 : 7,
+      fillColor: pts[k][1], color: '#fff', weight: 2, fillOpacity: 0.92
+    }).addTo(map).bindPopup(`<strong>${pts[k][0]}</strong>`);
+  });
+}
+
+let currentFilter = 'all';
+let activePlanId = '1';
+const pickedSet = new Set();
+
+function getBudget() {
+  const headcount = Math.max(1, Number(document.getElementById('headcount').value) || 30);
+  const budgetPer = Math.max(0, Number(document.getElementById('budgetPer').value) || 160);
+  const taxiPer = Math.max(0, Number(document.getElementById('taxiPer').value) || 0);
+  const actPer = Math.max(0, budgetPer - taxiPer);
+  return {
+    headcount, budgetPer, taxiPer, actPer,
+    totalPool: headcount * budgetPer,
+    actTotal: headcount * actPer
+  };
+}
+
+function highlightMap(planId) {
+  activePlanId = planId;
+  const p = PLANS.find(x => x.id === planId);
+  if (!p) return;
+  if (routeLayer) map.removeLayer(routeLayer);
+  const latlngs = p.routeKeys.map(k => gcjToWgs(COORDS[k][0], COORDS[k][1]));
+  routeLayer = L.polyline(latlngs, { color: '#4f46e5', weight: 4, dashArray: '8 6', opacity: 0.9 }).addTo(map);
+  map.fitBounds(routeLayer.getBounds().pad(0.28));
+  document.getElementById('mapActiveLabel').textContent = `当前路线：方案 ${p.id}`;
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('active-card', c.dataset.id === planId));
+  document.querySelectorAll('#summaryBody tr').forEach(r => r.classList.toggle('selected-row', r.dataset.id === planId));
+}
+
+function updatePickedSummary() {
+  const el = document.getElementById('pickedSummary');
+  el.textContent = pickedSet.size === 0
+    ? '暂无（点卡片右上角收藏）'
+    : Array.from(pickedSet).sort().map(id => `方案 ${id}`).join('、');
+}
+
+function render() {
+  const b = getBudget();
+  document.getElementById('kpiTotal').textContent = `¥${b.totalPool.toLocaleString()}`;
+  document.getElementById('kpiActPer').textContent = `¥${b.actPer}`;
+  document.getElementById('kpiActTotal').textContent = `¥${b.actTotal.toLocaleString()}`;
+
+  const filtered = currentFilter === 'all' ? PLANS : PLANS.filter(p => p.categories.includes(currentFilter));
+
+  const tbody = document.getElementById('summaryBody');
+  tbody.innerHTML = filtered.map(p => {
+    const allPerLow = p.perLow + b.taxiPer;
+    const allPerHigh = p.perHigh + b.taxiPer;
+    const teamLow = allPerLow * b.headcount;
+    const teamHigh = allPerHigh * b.headcount;
+    const ok = allPerHigh <= b.budgetPer;
+    return `
+      <tr class="clickable ${p.id === activePlanId ? 'selected-row' : ''}" data-id="${p.id}">
+        <td><strong>方案 ${p.id}</strong></td>
+        <td>${p.capacity}</td>
+        <td>${p.indoorType}</td>
+        <td>¥${p.perLow}–${p.perHigh}/人</td>
+        <td><strong>¥${teamLow.toLocaleString()}–${teamHigh.toLocaleString()}</strong></td>
+        <td><span class="${ok ? 'fit-ok' : 'fit-over'}">${ok ? '✅ 达标' : '⚠️ 高限略超'}</span></td>
+        <td>${p.pros.slice(0, 34)}…</td>
+      </tr>
+    `;
+  }).join('');
+
+  tbody.querySelectorAll('tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      highlightMap(tr.dataset.id);
+      const card = document.querySelector(`.card[data-id="${tr.dataset.id}"]`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = filtered.map(p => {
+    const allPerLow = p.perLow + b.taxiPer;
+    const allPerHigh = p.perHigh + b.taxiPer;
+    const teamLow = allPerLow * b.headcount;
+    const teamHigh = allPerHigh * b.headcount;
+    const ok = allPerHigh <= b.budgetPer;
+    const remainMin = b.budgetPer - allPerHigh;
+    const remainMax = b.budgetPer - allPerLow;
+    const picked = pickedSet.has(p.id);
+    return `
+      <article class="card ${p.id === activePlanId ? 'active-card' : ''}" data-id="${p.id}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${p.name}</h3>
+            <div class="badges">${p.badges.map(bg => `<span class="badge ${bg.cls}">${bg.text}</span>`).join('')}</div>
+          </div>
+          <button class="pick-btn ${picked ? 'picked' : ''}" data-pick="${p.id}">${picked ? '★ 已收藏' : '☆ 收藏'}</button>
+        </div>
+        <div class="meta-grid">
+          <div>30人接待<b>${p.capacity}</b></div>
+          <div>含车人均<b>¥${allPerLow}–${allPerHigh}/人</b></div>
+          <div>${b.headcount}人总计<b>¥${teamLow.toLocaleString()}–${teamHigh.toLocaleString()}</b></div>
+        </div>
+        <ol class="timeline">${p.timeline.map(s => `<li><span class="t">${s.t}</span>${s.d}</li>`).join('')}</ol>
+        <div class="poi-box">${p.pois.map(item => `<div>📍 ${item}</div>`).join('')}</div>
+        <div class="pros-cons">
+          <div class="pros"><strong>优点：</strong>${p.pros}</div>
+          <div class="cons"><strong>注意：</strong>${p.cons}</div>
+        </div>
+        <div class="budget-bar">
+          <span>明细：${p.costDetail}</span>
+          <span class="${ok ? 'fit-ok' : 'fit-over'}">
+            ${ok ? `✅ 符合 ¥${b.budgetPer}/人（余 ¥${remainMin}–${remainMax}/人）` : `⚠️ 高限超 ¥${Math.abs(remainMin)}/人`}
+          </span>
+        </div>
+        <div class="sources">来源：${p.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')}</div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      highlightMap(card.dataset.id);
+    });
+  });
+  grid.querySelectorAll('.pick-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.pick;
+      if (pickedSet.has(id)) pickedSet.delete(id); else pickedSet.add(id);
+      updatePickedSummary();
+      render();
+    });
+  });
+
+  if (filtered.some(p => p.id === activePlanId)) highlightMap(activePlanId);
+  else if (filtered.length > 0) highlightMap(filtered[0].id);
+}
+
+document.querySelectorAll('#filterTabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentFilter = tab.dataset.filter;
+    render();
+  });
+});
+['headcount', 'budgetPer', 'taxiPer'].forEach(id => document.getElementById(id).addEventListener('input', render));
+document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => cb.nextElementSibling.classList.toggle('done', cb.checked));
+});
+
+initMap();
+render();
+</script>
+</body>
+</html>
