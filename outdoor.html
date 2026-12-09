@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>常熟周四下午户外详细导览 · 尚湖红杉 & 古城园林（2026-12-10）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  :root {
+    --bg: #f5f7f6;
+    --card: #ffffff;
+    --text: #18231f;
+    --muted: #586963;
+    --border: #dfe7e3;
+    --primary: #146c53;
+    --primary-soft: #e6f5ef;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --rust: #b83b24;
+    --rust-soft: #fdece8;
+    --blue: #0f6cbd;
+    --blue-soft: #eaf3fc;
+    --shadow: 0 2px 12px rgba(16, 36, 28, 0.06);
+    --radius: 15px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 64px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 48%, #9a3412 100%);
+    color: #fff; border-radius: 18px; padding: 26px 26px;
+    box-shadow: 0 10px 28px rgba(27, 67, 50, 0.22); margin-bottom: 18px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; }
+  .hero .sub { opacity: 0.93; font-size: 13.5px; margin: 0 0 14px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
+
+  /* Route switcher */
+  .switcher {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+  }
+  @media (max-width: 680px) { .switcher { grid-template-columns: 1fr; } }
+  .sw-btn {
+    text-align: left; cursor: pointer; background: #fff; border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow); transition: all 0.15s;
+  }
+  .sw-btn:hover { border-color: var(--primary); }
+  .sw-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+  .sw-btn .sw-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .sw-btn .sw-sub { font-size: 12.5px; color: var(--muted); }
+
+  .top-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 880px) { .top-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .top-grid .panel { margin-bottom: 0; }
+  .panel h2 {
+    margin: 0 0 12px; font-size: 16.5px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+
+  #map { width: 100%; height: 340px; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
+  .map-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* Timeline */
+  .tl { list-style: none; padding: 0; margin: 0; }
+  .tl li {
+    position: relative; padding: 0 0 15px 24px; border-left: 2px solid #c7e2d7; margin-left: 7px; cursor: pointer;
+  }
+  .tl li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .tl li::before {
+    content: ""; position: absolute; left: -7px; top: 5px;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .tl .t { font-weight: 700; color: var(--primary); font-size: 13.5px; }
+  .tl .name { font-weight: 700; margin-left: 6px; font-size: 14px; }
+  .tl .desc { font-size: 12.8px; color: var(--muted); margin-top: 3px; }
+  .tl li:hover .name { color: var(--primary); text-decoration: underline; }
+
+  /* Scene Preview Cards */
+  .scene-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .scene-grid { grid-template-columns: 1fr; } }
+  .scene {
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .scene-banner {
+    height: 118px; padding: 14px 16px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative;
+  }
+  .scene-banner .s-tag {
+    position: absolute; top: 10px; left: 12px; background: rgba(0,0,0,0.32);
+    padding: 2px 9px; border-radius: 999px; font-size: 11px; backdrop-filter: blur(4px);
+  }
+  .scene-banner h3 { margin: 0; font-size: 16px; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+  .scene-body { padding: 12px 14px; font-size: 12.8px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .scene-tip { background: #f8faf9; border-radius: 8px; padding: 7px 9px; font-size: 12px; color: #334155; }
+  .scene-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .link-chip {
+    display: inline-block; font-size: 11.5px; font-weight: 600; text-decoration: none;
+    padding: 4px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue);
+  }
+  .link-chip.xhs { background: #fff0f0; color: #d92d20; }
+  .link-chip:hover { opacity: 0.85; }
+
+  /* Projects / Budget table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #f8faf9; font-weight: 600; color: #344054; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .b-green { background: var(--primary-soft); color: var(--primary); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-rust { background: var(--rust-soft); color: var(--rust); }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13px; }
+  @media (max-width: 780px) { .tips-grid { grid-template-columns: 1fr; } }
+  .tip-card { background: #f8faf9; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .tip-card strong { display: block; margin-bottom: 5px; color: var(--primary); }
+
+  .footer-note { margin-top: 16px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>常熟周四下午户外详细导览（2 条精选线路）</h1>
+    <p class="sub">2026年12月10日（周四） · 13:45 常熟龙腾希尔顿出发 → 17:15 阅山轩江南宴（兴福寺旁） · 已避开周五的虞山与方塔</p>
+    <div class="pills">
+      <span class="pill">☀️ 周四天气：阴转晴 1℃–9℃ · 西北风&lt;3级 · 无雨</span>
+      <span class="pill">🌅 日落时间：16:55（户外务必 16:15 前收尾）</span>
+      <span class="pill">👟 免自带装备 · 不出臭汗 · 刚好给晚宴腾肚子</span>
+      <span class="pill">💰 全队 12 人预算稳控 ≤ ¥1,000</span>
+    </div>
+  </section>
+
+  <!-- Switcher -->
+  <div class="switcher">
+    <button class="sw-btn active" data-route="shanghu">
+      <div class="sw-title">🌲 线路 A｜尚湖水上森林红杉线（5A 湖景大片）</div>
+      <div class="sw-sub">适合：想看 12 月水杉倒影、拍大气自然照、走 4–6km 轻松腾肚子 · 线上票约 ¥50/人</div>
+    </button>
+    <button class="sw-btn" data-route="oldtown">
+      <div class="sw-title">🏯 线路 B｜古城双园 + 河东街 + 茶馆线（零门票文艺慢游）</div>
+      <div class="sw-sub">适合：想逛清静江南私家园林、冷了随时钻进 4.8★ 茶馆喝热茶 · 园林全免费</div>
+    </button>
+  </div>
+
+  <!-- Map + Timeline -->
+  <section class="top-grid">
+    <div class="panel">
+      <h2>
+        <span>🗺️ 实景动线地图（点击左侧或右侧节点联动定位）</span>
+        <span id="routeTitleTag" style="font-size:12px;color:var(--primary)">线路 A · 尚湖红杉线</span>
+      </h2>
+      <div id="map"></div>
+      <div class="map-hint">坐标来自高德 GCJ-02 转 WGS84；蓝点为起点希尔顿，橙点为晚餐阅山轩（兴福片区），绿点为途经打卡点。</div>
+    </div>
+
+    <div class="panel">
+      <h2 id="tlHeading">⏰ 尚湖线精确时间线（13:45 – 17:30）</h2>
+      <ul class="tl" id="timelineBox"></ul>
+    </div>
+  </section>
+
+  <!-- Scenery Preview & Photo Spots -->
+  <section class="panel">
+    <h2>
+      <span>📸 12 月实景看点 & 黄金拍照机位</span>
+      <span style="font-size:12px;font-weight:400;color:var(--muted)">点击卡片下方按钮可直达小红书 / 携程看本周最新实拍图</span>
+    </h2>
+    <div class="scene-grid" id="sceneGrid"></div>
+  </section>
+
+  <!-- Recommended Activities & Cost Breakdown -->
+  <section class="panel">
+    <h2>🎯 推荐体验项目 & 费用拆解（按 12 人 / 单人双视角）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>项目名称</th>
+            <th>必玩指数</th>
+            <th>单人参考价</th>
+            <th>12人合计</th>
+            <th>玩法与避坑说明</th>
+          </tr>
+        </thead>
+        <tbody id="projBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Practical Tips -->
+  <section class="panel">
+    <h2>🧥 12月10日（周四）户外实操贴士</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <strong>🌡️ 穿衣与温差（1℃–9℃）</strong>
+        14:00–15:45 是全天最暖（7℃–9℃ 且可能出太阳），但 16:30 临近日落降温极快、湖面有风，务必穿<strong>防风羽绒服/厚外套 + 围巾</strong>，穿舒适防滑运动鞋（周三有小雨，木栈道可能微湿）。
+      </div>
+      <div class="tip-card">
+        <strong>⏰ 两个硬性时间红线</strong>
+        ① 尚湖 12 月 <strong>16:00 停止入园、16:10 水上森林截止、16:30 闭园</strong>，13:45 务必从希尔顿准时发车；② 曾赵园/燕园 <strong>16:30 闭园</strong>，逛完 15:30 转入茶馆正好避开降温。
+      </div>
+      <div class="tip-card">
+        <strong>☔ 临时降温 / 怕冷随时切室内</strong>
+        若现场觉得太冷：① 尚湖线可直接提前出园，10 分钟到兴福片区 <strong>联珠茶苑</strong> 或直接进 <strong>阅山轩庭院</strong> 喝热茶；② 古城线直接缩短逛园，进 <strong>山人茶寮 / 泠泉·燕园 / 常熟博物馆（免费）</strong>。
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    导览更新日期：2026-12-09 · 天气来源中国天气网（12/10 阴转晴 1℃–9℃）；景区门票与开放时间以当日官方小程序公示为准。
+  </div>
+</div>
+
+<script>
+function gcjToWgs(lat, lng) {
+  const PI = Math.PI, a = 6378245.0, ee = 0.00669342162296594323;
+  function tLat(x, y) {
+    let r = -100 + 2*x + 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+    r += (20*Math.sin(6*x*PI) + 20*Math.sin(2*x*PI))*2/3;
+    r += (20*Math.sin(y*PI) + 40*Math.sin(y/3*PI))*2/3;
+    r += (160*Math.sin(y/12*PI) + 320*Math.sin(y*PI/30))*2/3;
+    return r;
+  }
+  function tLng(x, y) {
+    let r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+    r += (20*Math.sin(6*x*PI) + 20*Math.sin(2*x*PI))*2/3;
+    r += (20*Math.sin(x*PI) + 40*Math.sin(x/3*PI))*2/3;
+    r += (150*Math.sin(x/12*PI) + 300*Math.sin(x/30*PI))*2/3;
+    return r;
+  }
+  let dLat = tLat(lng - 105, lat - 35);
+  let dLng = tLng(lng - 105, lat - 35);
+  const radLat = lat / 180 * PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - ee * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  dLat = (dLat * 180) / ((a * (1 - ee)) / (magic * sqrtMagic) * PI);
+  dLng = (dLng * 180) / (a / sqrtMagic * Math.cos(radLat) * PI);
+  return [lat - dLat, lng - dLng];
+}
+
+const ROUTES = {
+  shanghu: {
+    tag: '线路 A · 尚湖红杉线（5A 湖景大片）',
+    tlHeading: '⏰ 尚湖线精确时间线（13:45 – 17:30）',
+    points: [
+      { key:'hilton', name:'起点：常熟龙腾希尔顿', coord:[31.639918, 120.762479], color:'#0f6cbd', time:'13:45', desc:'大堂准时集合，分 3 辆网约车（约 15–20 分钟）前往尚湖风景区 1 号门。' },
+      { key:'gate1',  name:'尚湖风景区 1 号门入园', coord:[31.635698, 120.684262], color:'#146c53', time:'14:05', desc:'刷提前 1 天网购的淡季票（约 ¥50/人）入园；按 1号门 → 太公岛 → 水上森林 顺时针走不走回头路。' },
+      { key:'forest', name:'核心：水上森林池杉林（江南亚马逊）', coord:[31.644384, 120.688717], color:'#b83b24', time:'14:25', desc:'300 多亩水中池杉正值初冬锈红收尾期！可沿木栈道漫步拍倒影（免费），或自选坐竹筏穿林（约 ¥25–30/人，40 分钟，16:10 截止）。' },
+      { key:'fushui', name:'拂水山庄 + 月堤小桥（看虞山倒影）', coord:[31.641500, 120.694500], color:'#146c53', time:'15:25', desc:'逛钱谦益与柳如是的明清园林「拂水山庄」（白墙黛瓦配残枫），15:45 左右沿月堤漫步看柔和夕阳光洒在湖面，拍团队全景大合照。' },
+      { key:'dinner', name:'终点：阅山轩假日休闲酒店（兴福片区）', coord:[31.669229, 120.728851], color:'#b45309', time:'16:30', desc:'16:15 离园，顺路向北打车 12 分钟抵阅山轩；先在酒店中式庭院喝杯虞山绿茶暖手歇脚，17:30 准时开炫江南宴！' }
+    ],
+    scenes: [
+      {
+        title: '水上森林 · 锈红池杉水道',
+        tag: '👑 王牌景致 · 12月初收尾期',
+        bg: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 52%, #1e3a5f 100%)',
+        desc: '成千上万株池杉笔直立于水中，12 月初呈金红/锈红色，无风时水面如镜，常有白鹭低空掠过。',
+        tip: '📸 机位：竹筏船头/船尾拍纵深倒影，或木栈道拐角低机位拍人像；15:00 后斜阳射入林间最易出光束！',
+        xhs: 'https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E7%86%9F%E5%B0%9A%E6%B9%96%E6%B0%B4%E4%B8%8A%E6%A3%AE%E6%9E%9712%E6%9C%88',
+        trip: 'https://tw.trip.com/moments/theme/poi-shanghu-water-forest-10535927-guides-993135/'
+      },
+      {
+        title: '拂水山庄 · 明清园林与湖山',
+        tag: '🏯 钱谦益×柳如是故居复建',
+        bg: 'linear-gradient(135deg, #334155 0%, #64748b 50%, #991b1b 100%)',
+        desc: '花信楼、燕楼、耦耕堂等明清建筑依水而建，白墙黛瓦与远处十里虞山同框，古典意境极佳。',
+        tip: '📸 机位：山庄临水长廊和花窗借景拍剪影，逛累了有亭台可短暂避风歇脚。',
+        xhs: 'https://www.xiaohongshu.com/search_result?keyword=%E5%B0%9A%E6%B9%96%E6%8B%82%E6%B0%B4%E5%B1%B1%E5%BA%84',
+        trip: 'https://gs.ctrip.com/html5/you/sight/changshu101/1407325.html'
+      },
+      {
+        title: '月堤长桥 · 湖光落日与虞山',
+        tag: '🌅 15:45–16:15 黄金光线',
+        bg: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #d97706 100%)',
+        desc: '开阔临水木栈道与小桥，北望十里虞山，傍晚金色余晖染湖，非常适合拍全员大合照。',
+        tip: '📸 机位：站月堤小桥中段，把远处虞山和红杉林一起收进背景，拍完 16:15 刚好出园。',
+        xhs: 'https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E7%86%9F%E5%B0%9A%E6%B9%96%E6%9C%88%E5%A0%A4%E6%97%A5%E8%90%BD',
+        trip: 'https://hk.trip.com/moments/theme/poi-shanghu-scenic-area-10558623-guides-993135/'
+      }
+    ],
+    projects: [
+      { name:'尚湖淡季大门票（必买）', badge:'必选', bcls:'b-green', per:'¥50（线上提前1天）/ 门市¥60', total:'¥600–720', note:'含水上森林步行栈道、拂水山庄、月堤、太公岛；提前 1 天在携程/官方小程序购票立省 ¥10/人。' },
+      { name:'水上森林竹筏漂流（40分钟）', badge:'强烈推荐', bcls:'b-amber', per:'约 ¥25–30/人', total:'¥300–360', note:'穿行池杉水道最精华体验；若走 ¥1,000 硬上限可改为步行或个人自费体验（16:10 截止，建议 15:00 前到）。' },
+      { name:'景区观光车（省腿接驳）', badge:'按需自选', bcls:'b-amber', per:'约 ¥20/人', total:'¥240', note:'园区较大，想“腾肚子”直接徒步 4–6km；若怕累留体力给周五爬虞山可坐观光车直达水上森林。' },
+      { name:'市内往返网约车（3辆车）', badge:'交通', bcls:'b-green', per:'约 ¥15/人', total:'¥180', note:'希尔顿→尚湖1号门（约15–20m）+ 尚湖→阅山轩（约12m）；若团队大巴可用则 ¥0。' }
+    ]
+  },
+  oldtown: {
+    tag: '线路 B · 古城双园 + 河东街 + 茶馆线（零门票文艺慢游）',
+    tlHeading: '⏰ 古城线精确时间线（13:45 – 17:30）',
+    points: [
+      { key:'hilton',   name:'起点：常熟龙腾希尔顿', coord:[31.639918, 120.762479], color:'#0f6cbd', time:'13:45', desc:'大堂出发，打车仅 10 分钟直达古城西南隅「曾园·赵园」。' },
+      { key:'zengzhao', name:'曾园·赵园（免费江南双园）', coord:[31.641833, 120.736060], color:'#146c53', time:'14:00', desc:'两座清代私家名园内部连通，以开阔水面与“能静居”复廊闻名，人极少、能直接借景远处虞山，免费逛 50 分钟。' },
+      { key:'yanyuan',  name:'燕园（全国文保 · 戈裕良黄石假山）', coord:[31.648659, 120.743128], color:'#146c53', time:'15:00', desc:'沿琴川河畔步行约 12 分钟到辛峰巷「燕园」，看与苏州环秀山庄师出同门的“燕谷”黄石假山，小巧精致极出片。' },
+      { key:'tea',      name:'河东街漫步 + 4.8★ 茶馆暖身喝茶', coord:[31.649181, 120.741067], color:'#b83b24', time:'15:35', desc:'顺路走电视剧《北上》取景地河东街，随后钻进 <strong>泠泉·燕园（4.5★ ¥46）</strong> 或 <strong>山人茶寮（4.8★ 2-3人席¥128，3楼有包厢）</strong> 喝热茶聊天避寒。' },
+      { key:'dinner',   name:'终点：阅山轩假日休闲酒店（兴福片区）', coord:[31.669229, 120.728851], color:'#b45309', time:'17:15', desc:'从老城向北打车仅 10 分钟直达阅山轩，喝完热茶清口正好开炫江南宴！' }
+    ],
+    scenes: [
+      {
+        title: '曾园·赵园 · 闹市隐世双园',
+        tag: '🆓 门票免费 · 借景虞山',
+        bg: 'linear-gradient(135deg, #1e3a2f 0%, #3d6b59 55%, #78716c 100%)',
+        desc: '曾朴故居与赵烈文园林合二为一，中央大水面配九曲石桥、蜿蜒复廊和“能静居”，几乎不用抢机位。',
+        tip: '📸 机位：赵园“能静居”水畔拍假山古木倒影、曾园长廊花窗拍人像，清静得像包场。',
+        xhs: 'https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E7%86%9F%E6%9B%BE%E8%B5%B5%E5%9B%AD12%E6%9C%88',
+        trip: 'https://gs.ctrip.com/html5/you/sight/changshu101/62603.html'
+      },
+      {
+        title: '燕园 · 乾隆私家园林与黄石假山',
+        tag: '🏛️ 全国重点文保单位',
+        bg: 'linear-gradient(135deg, #3f3f46 0%, #71717a 50%, #a16207 100%)',
+        desc: '狭长精巧的清代名园，“燕谷”黄石假山气势惊人，园内还有古戏台、旱舫与竹影青梅，一步一景。',
+        tip: '📸 机位：“燕园”砖刻门额、燕谷假山洞口与园内「泠泉·燕园」茶座，中式美学拉满。',
+        xhs: 'https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E7%86%9F%E7%87%95%E5%9B%AD%E6%B3%A0%E6%B3%89',
+        trip: 'https://www.amap.com/place/B02000J4B9'
+      },
+      {
+        title: '河东街 & 点评 4.8★ 江南茶寮',
+        tag: '🍵 逛街消食 + 室内喝茶避寒',
+        bg: 'linear-gradient(135deg, #78350f 0%, #b45309 52%, #292524 100%)',
+        desc: '沿着琴川河道逛《北上》取景地河东街老巷，15:30 起温差变大时直接进三层中式茶馆「山人茶寮」煮茶聊天。',
+        tip: '📸 机位：琴川小桥流水配粉墙黛瓦；茶馆二三楼窗台煮茶氛围感极强（掌柜还会弹古琴）。',
+        xhs: 'https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E7%86%9F%E6%B2%B3%E4%B8%9C%E8%A1%97%E5%B1%B1%E4%BA%BA%E8%8C%B6%E5%AF%AE',
+        trip: 'https://www.dianping.com/shop/H1N8LIi9oGyiQ6K6'
+      }
+    ],
+    projects: [
+      { name:'曾赵园 + 燕园 + 河东街慢逛', badge:'零门票', bcls:'b-green', per:'¥0', total:'¥0', note:'全程免费开放（08:00–16:30），步行串联约 2.5–3km，轻松走动不出汗、不与周五虞山/方塔撞车。' },
+      { name:'点评高分茶馆喝茶暖身（推荐）', badge:'实查4.8★', bcls:'b-amber', per:'¥43–48/人', total:'¥512–576', note:'山人茶寮实查团购 2–3人席 ¥128（4席¥512，3楼有包厢）；备选 泠泉·燕园（点评人均¥46）；12人需提前电话锁位。' },
+      { name:'极简替代：老城精品咖啡/热饮', badge:'最省钱', bcls:'b-green', per:'¥25–30/人', total:'¥300–360', note:'若不进茶馆，在河东街/老街自由买杯热咖啡歇脚，全队总费用仅约 ¥480–540。' },
+      { name:'市内往返网约车（3辆车）', badge:'交通', bcls:'b-green', per:'约 ¥12–15/人', total:'¥150–180', note:'全在老城与兴福一线，单程仅 10 分钟左右。' }
+    ]
+  }
+};
+
+let map, routeLayer, markerList = [];
+function initMap() {
+  map = L.map('map').setView(gcjToWgs(31.648, 120.725), 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+}
+
+function renderRoute(routeId) {
+  const r = ROUTES[routeId];
+  document.getElementById('routeTitleTag').textContent = r.tag;
+  document.getElementById('tlHeading').textContent = r.tlHeading;
+
+  // Clear old layers
+  if (routeLayer) map.removeLayer(routeLayer);
+  markerList.forEach(m => map.removeLayer(m));
+  markerList = [];
+
+  const latlngs = [];
+  const markerByKey = {};
+  r.points.forEach((pt, idx) => {
+    const ll = gcjToWgs(pt.coord[0], pt.coord[1]);
+    latlngs.push(ll);
+    const m = L.circleMarker(ll, {
+      radius: (idx === 0 || idx === r.points.length - 1) ? 9 : 7.5,
+      fillColor: pt.color, color: '#fff', weight: 2, fillOpacity: 0.94
+    }).addTo(map).bindPopup(`<strong>${pt.time} · ${pt.name}</strong><br>${pt.desc}`);
+    markerList.push(m);
+    markerByKey[pt.key] = { m, ll };
+  });
+
+  routeLayer = L.polyline(latlngs, { color: '#146c53', weight: 4, dashArray: '8 6', opacity: 0.9 }).addTo(map);
+  map.fitBounds(routeLayer.getBounds().pad(0.22));
+
+  // Timeline
+  const tl = document.getElementById('timelineBox');
+  tl.innerHTML = r.points.map(pt => `
+    <li data-key="${pt.key}">
+      <span class="t">${pt.time}</span><span class="name">${pt.name}</span>
+      <div class="desc">${pt.desc}</div>
+    </li>
+  `).join('');
+  tl.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', () => {
+      const target = markerByKey[li.dataset.key];
+      if (target) { map.setView(target.ll, 14); target.m.openPopup(); }
+    });
+  });
+
+  // Scenes
+  document.getElementById('sceneGrid').innerHTML = r.scenes.map(sc => `
+    <article class="scene">
+      <div class="scene-banner" style="background:${sc.bg}">
+        <span class="s-tag">${sc.tag}</span>
+        <h3>${sc.title}</h3>
+      </div>
+      <div class="scene-body">
+        <div>${sc.desc}</div>
+        <div class="scene-tip">${sc.tip}</div>
+        <div class="scene-links">
+          <a class="link-chip xhs" href="${sc.xhs}" target="_blank" rel="noopener">📕 小红书看最新实拍</a>
+          <a class="link-chip" href="${sc.trip}" target="_blank" rel="noopener">🧭 携程/Trip 景评</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  // Projects
+  document.getElementById('projBody').innerHTML = r.projects.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong></td>
+      <td><span class="badge ${p.bcls}">${p.badge}</span></td>
+      <td>${p.per}</td>
+      <td><strong>${p.total}</strong></td>
+      <td>${p.note}</td>
+    </tr>
+  `).join('');
+}
+
+document.querySelectorAll('.sw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderRoute(btn.dataset.route);
+  });
+});
+
+initMap();
+renderRoute('shanghu');
+</script>
+</body>
+</html>
