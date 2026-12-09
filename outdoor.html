@@ -99,14 +99,23 @@
     display: flex; flex-direction: column;
   }
   .scene-banner {
-    height: 118px; padding: 14px 16px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
-    position: relative;
+    height: 195px; padding: 14px 16px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; background-size: cover; background-position: center;
+  }
+  .scene-banner img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    transition: transform 0.3s ease;
+  }
+  .scene:hover .scene-banner img { transform: scale(1.04); }
+  .scene-banner::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.72) 100%);
   }
   .scene-banner .s-tag {
-    position: absolute; top: 10px; left: 12px; background: rgba(0,0,0,0.32);
-    padding: 2px 9px; border-radius: 999px; font-size: 11px; backdrop-filter: blur(4px);
+    position: absolute; top: 10px; left: 12px; z-index: 2; background: rgba(0,0,0,0.52);
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; backdrop-filter: blur(4px);
   }
-  .scene-banner h3 { margin: 0; font-size: 16px; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+  .scene-banner h3 { margin: 0; font-size: 16px; position: relative; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
   .scene-body { padding: 12px 14px; font-size: 12.8px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
   .scene-tip { background: #f8faf9; border-radius: 8px; padding: 7px 9px; font-size: 12px; color: #334155; }
   .scene-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
@@ -273,6 +282,7 @@ const ROUTES = {
       {
         title: '水上森林 · 四五色池杉同框',
         tag: '🔥 小红书 2 天前实况：正红快冲',
+        img: 'https://dimg04.c-ctrip.com/images/1mh3x12000icv74zf248F_W_1080_0_Q80.jpg',
         bg: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 52%, #1e3a5f 100%)',
         desc: '1987 年种下的 300 多亩池杉泡在水中，小红书 2 天前实拍确认：眼下正是 12 月上中旬最佳期，绿、金黄、橙红、赭褐四五色层次交错，水面浮雾配白鹭。',
         tip: '📸 机位：竹筏（¥30/人）船头拍无遮挡空镜、湖边随机秋千拍“人+天+湖”三点一线；15:00 后晴天斜阳最易出光束！',
@@ -282,6 +292,7 @@ const ROUTES = {
       {
         title: '拂水山庄 · 明清园林与湖山',
         tag: '🏯 钱谦益×柳如是故居复建',
+        img: 'https://dimg04.c-ctrip.com/images/0104n120008e2mrhf7940_W_1080_0_Q80.jpg',
         bg: 'linear-gradient(135deg, #334155 0%, #64748b 50%, #991b1b 100%)',
         desc: '花信楼、燕楼、耦耕堂等明清建筑依水而建，白墙黛瓦与远处十里虞山同框，古典意境极佳。',
         tip: '📸 机位：山庄临水长廊和花窗借景拍剪影，逛累了有亭台可短暂避风歇脚。',
@@ -291,6 +302,7 @@ const ROUTES = {
       {
         title: '月堤长桥 · 湖光落日与虞山',
         tag: '🌅 15:45–16:15 黄金光线',
+        img: 'https://dimg04.c-ctrip.com/images/1lo3s12000uk8n1bf2B14_W_1080_0_Q80.jpg',
         bg: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #d97706 100%)',
         desc: '开阔临水木栈道与小桥，北望十里虞山，傍晚金色余晖染湖，非常适合拍全员大合照。',
         tip: '📸 机位：站月堤小桥中段，把远处虞山和红杉林一起收进背景，拍完 16:15 刚好出园。',
@@ -319,6 +331,7 @@ const ROUTES = {
       {
         title: '曾园·赵园 · 闹市隐世双园',
         tag: '🔥 小红书 2 天前深度人文线',
+        img: 'https://dimg04.c-ctrip.com/images/10061f000001gqwbr82BD_W_1080_0_Q80.jpg',
         bg: 'linear-gradient(135deg, #1e3a2f 0%, #3d6b59 55%, #78716c 100%)',
         desc: '曾园（虚廓园）必看翁同龢题照壁、九曲桥「不倚亭」、黄石假山石室「小有天」（洞窗框池景如画）；赵园必看临水石舫「似舫」、主厅「能静居」与贴水长廊借景虞山。',
         tip: '📸 机位：曾园小有天洞窗框景、赵园能静居水畔倒影，免费且清静得像包场。',
@@ -328,6 +341,7 @@ const ROUTES = {
       {
         title: '燕园 · 乾隆私家园林与黄石假山',
         tag: '🏛️ 全国重点文保单位',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Yan_Garden_03_2014-10.jpg',
         bg: 'linear-gradient(135deg, #3f3f46 0%, #71717a 50%, #a16207 100%)',
         desc: '狭长精巧的清代名园，“燕谷”黄石假山气势惊人，园内还有古戏台、旱舫与竹影青梅，一步一景。',
         tip: '📸 机位：“燕园”砖刻门额、燕谷假山洞口与园内「泠泉·燕园」茶座，中式美学拉满。',
@@ -337,6 +351,7 @@ const ROUTES = {
       {
         title: '河东街 & 点评 4.8★ 江南茶寮',
         tag: '🍵 逛街消食 + 室内喝茶避寒',
+        img: 'https://dimg04.c-ctrip.com/images/100b12000000sg5ajC876_W_1080_0_Q80.jpg',
         bg: 'linear-gradient(135deg, #78350f 0%, #b45309 52%, #292524 100%)',
         desc: '沿着琴川河道逛《北上》取景地河东街老巷，15:30 起温差变大时直接进三层中式茶馆「山人茶寮」煮茶聊天。',
         tip: '📸 机位：琴川小桥流水配粉墙黛瓦；茶馆二三楼窗台煮茶氛围感极强（掌柜还会弹古琴）。',
@@ -404,6 +419,7 @@ function renderRoute(routeId) {
   document.getElementById('sceneGrid').innerHTML = r.scenes.map(sc => `
     <article class="scene">
       <div class="scene-banner" style="background:${sc.bg}">
+        ${sc.img ? `<img src="${sc.img}" alt="${sc.title}" loading="lazy" referrerpolicy="no-referrer" />` : ''}
         <span class="s-tag">${sc.tag}</span>
         <h3>${sc.title}</h3>
       </div>
